@@ -27,6 +27,27 @@ a.dl{display:inline-block;margin-top:6px;padding:8px 14px;border-radius:8px;
      background:#007aff;color:#fff;font-size:14px;text-decoration:none}
 .tip{background:#fff9e6;border-left:3px solid #ffcc00;padding:10px 12px;font-size:13px;
      border-radius:6px;line-height:1.6;margin-bottom:14px;color:#6b5900}
+
+/* iPhone 照片保存：预览原图，长按即可保存到照片图库 */
+.actions{display:flex;flex-wrap:wrap;gap:7px;margin-top:8px}
+.actions .dl,.actions button{display:inline-flex;align-items:center;justify-content:center;
+  margin-top:0;padding:9px 12px;border-radius:8px;border:0;font-size:14px;
+  font-weight:600;text-decoration:none;cursor:pointer;line-height:1.4}
+.actions .photo{background:#007aff;color:#fff}
+.actions .share{background:#e6f0ff;color:#005ac2}
+.actions .dl{background:#f2f2f7;color:#424246}
+.photo-hint{font-size:12px;line-height:1.55;color:#6c6c70;margin-top:6px}
+.viewer{position:fixed;inset:0;z-index:9999;background:rgba(12,12,18,.96);
+  display:flex;flex-direction:column;align-items:center;padding:env(safe-area-inset-top) 14px env(safe-area-inset-bottom);
+  color:#fff;overflow:auto}
+.viewer[hidden]{display:none!important}
+.viewer-top{width:100%;max-width:680px;display:flex;align-items:center;justify-content:space-between;
+  padding:15px 0;gap:12px;font-size:14px;line-height:1.5}
+.viewer-top button{border:0;border-radius:9px;padding:10px 15px;background:#36363a;color:#fff;font-size:15px}
+.viewer-picture{display:flex;flex:1;min-height:0;width:100%;justify-content:center;align-items:center;padding:10px 0 20px}
+.viewer-picture img{display:block;max-width:100%;max-height:calc(100dvh - 160px);width:auto;height:auto;
+  object-fit:contain;-webkit-touch-callout:default;user-select:auto;-webkit-user-select:auto}
+.viewer-help{padding:6px 10px 12px;color:#c7c7cc;font-size:12px;text-align:center;line-height:1.6}
 </style>
 </head>
 <body>
@@ -34,7 +55,7 @@ a.dl{display:inline-block;margin-top:6px;padding:8px 14px;border-radius:8px;
 <p class="sub">选一张或多张伪装图(2帧 APNG)，取第 2 帧真图还原成普通静态图。<br>
 全部在手机本地处理，不联网、不上传。</p>
 
-<div class="tip">若点下载没反应，说明当前浏览器(如微信内置)限制了下载 —— 请用 <b>Chrome</b> 或 <b>Safari</b> 打开本页。</div>
+<div class="tip"><b>iPhone 保存到「照片」：</b>还原完成后，点击「存到相册」，在弹出的大图上<b>长按图片</b>，再点「存储到照片 / 存储图像」。无需先下载到「文件」。仍保留「下载到文件」功能。</div>
 
 <div class="card">
   <input type="file" id="files" multiple accept="image/*">
@@ -42,6 +63,14 @@ a.dl{display:inline-block;margin-top:6px;padding:8px 14px;border-radius:8px;
 </div>
 
 <div class="card" id="out" style="display:none"></div>
+<div class="viewer" id="photoViewer" hidden role="dialog" aria-modal="true" aria-label="保存到照片">
+  <div class="viewer-top">
+    <span>长按下方图片 → 选择「存储到照片」</span>
+    <button type="button" id="closeViewer">关闭</button>
+  </div>
+  <div class="viewer-picture"><img id="fullImage" alt="还原的完整图片，长按保存到照片"></div>
+  <div class="viewer-help">如未出现保存选项，也可以使用「系统分享」再选择「存储图像」。</div>
+</div>
 
 <script>
 /*! pako 2.1.0 https://github.com/nodeca/pako @license (MIT AND Zlib) */
@@ -876,19 +905,65 @@ var outBox = document.getElementById('out');
 var goBtn  = document.getElementById('go');
 var fileIn = document.getElementById('files');
 
-function addItem(name, stText, stClass, imgEl, dlUrl) {
+var photoViewer = document.getElementById('photoViewer');
+var fullImage = document.getElementById('fullImage');
+var closeViewer = document.getElementById('closeViewer');
+
+function showPhoto(imgSrc) {
+  fullImage.src = imgSrc;
+  photoViewer.hidden = false;
+  document.body.style.overflow = 'hidden';
+}
+function hidePhoto() {
+  photoViewer.hidden = true;
+  fullImage.removeAttribute('src');
+  document.body.style.overflow = '';
+}
+closeViewer.onclick = hidePhoto;
+document.addEventListener('keydown', function(e) { if (e.key === 'Escape') hidePhoto(); });
+
+function addItem(name, stText, stClass, imgEl, dlUrl, blob) {
   var d = document.createElement('div'); d.className = 'item';
   if (imgEl) d.appendChild(imgEl);
   var info = document.createElement('div'); info.className = 'info';
   var nm = document.createElement('div'); nm.className = 'nm'; nm.textContent = name;
   var st = document.createElement('div'); st.className = 'st ' + stClass; st.textContent = stText;
   info.appendChild(nm); info.appendChild(st);
-  if (dlUrl) {
-    var a = document.createElement('a');
-    a.className = 'dl'; a.href = dlUrl;
-    a.download = name.replace(/\.[^.]+$/, '') + '.png';
-    a.textContent = '下载还原图';
-    info.appendChild(a);
+  if (dlUrl && imgEl) {
+    var cleanName = name.replace(/\.[^.]+$/, '') + '.png';
+    var actions = document.createElement('div'); actions.className = 'actions';
+
+    // 使用真实的 <img> 元素展示 PNG，iOS Safari 可长按选择「存储到照片」。
+    var photoBtn = document.createElement('button'); photoBtn.type = 'button';
+    photoBtn.className = 'photo'; photoBtn.textContent = '存到相册';
+    photoBtn.onclick = function() { showPhoto(imgEl.src); };
+    actions.appendChild(photoBtn);
+
+    // 系统分享是可选项；因部分 iOS 版本不显示「存储图像」，始终提供长按方案。
+    if (typeof navigator.share === 'function' && typeof File === 'function' && blob) {
+      var shareBtn = document.createElement('button'); shareBtn.type = 'button';
+      shareBtn.className = 'share'; shareBtn.textContent = '系统分享';
+      shareBtn.onclick = function () {
+        try {
+          var imageFile = new File([blob], cleanName, {type:'image/png'});
+          if (typeof navigator.canShare === 'function' && !navigator.canShare({files:[imageFile]})) {
+            showPhoto(imgEl.src); return;
+          }
+          navigator.share({files:[imageFile]}).catch(function(err) {
+            if (err && err.name !== 'AbortError') showPhoto(imgEl.src);
+          });
+        } catch(e) { showPhoto(imgEl.src); }
+      };
+      actions.appendChild(shareBtn);
+    }
+
+    var a = document.createElement('a'); a.className = 'dl'; a.href = dlUrl;
+    a.download = cleanName; a.textContent = '下载到文件';
+    actions.appendChild(a);
+    info.appendChild(actions);
+    var hint = document.createElement('div'); hint.className = 'photo-hint';
+    hint.textContent = '点击「存到相册」后，长按大图并选择「存储到照片」。';
+    info.appendChild(hint);
   }
   d.appendChild(info); outBox.appendChild(d);
 }
@@ -920,7 +995,7 @@ function processOne(file) {
         cv.toBlob(function (blob) {
           if (!blob) { addItem(name, '生成失败', 'err', th, null); return resolve(); }
           addItem(name, '已还原（取第 ' + frames.length + ' 帧，' + img.width + '×' + img.height + '）',
-                  'ok', th, URL.createObjectURL(blob));
+                  'ok', th, URL.createObjectURL(blob), blob);
           resolve();
         }, 'image/png');
       } catch (e) {
