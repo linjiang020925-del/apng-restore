@@ -3,85 +3,61 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="color-scheme" content="light">
-<title>图片还原工具 V6.0 · WebP 隐藏帧还原版</title>
+<meta name="theme-color" content="#f8f9fc">
+<title>图片还原</title>
 <style>
-:root{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif;color:#202735;background:#f4f6fa;-webkit-text-size-adjust:100%;}
-*{box-sizing:border-box}body{margin:0;padding:22px 15px 38px;min-height:100vh}main{max-width:720px;margin:0 auto}
-.kicker{display:inline-flex;align-items:center;gap:6px;background:#e8eeff;color:#3256be;font-size:12px;font-weight:700;padding:6px 10px;border-radius:100px;letter-spacing:.03em}
-h1{font-size:25px;line-height:1.25;margin:13px 0 8px;font-weight:760;letter-spacing:-.5px}
-.lead{font-size:14px;color:#687284;line-height:1.75;margin:0 0 17px}
-.card{background:white;border:1px solid #e7ebf2;border-radius:17px;padding:18px;margin:0 0 13px;box-shadow:0 3px 15px rgba(24,37,65,.035)}
-.section-title{font-size:15px;font-weight:750;margin:0 0 11px}.helper{font-size:12px;color:#7c8799;line-height:1.7;margin:8px 0 0}
-input[type=file]{display:block;width:100%;font-size:14px;line-height:1.6;color:#42506a;min-height:45px}
-select,input[type=number]{font-family:inherit;border:1px solid #d5deea;border-radius:9px;padding:10px 11px;background:#fff;font-size:15px;color:#25344a;width:100%;min-height:44px}
-label{display:block;color:#49576b;font-weight:650;font-size:13px;margin:0 0 7px}
-.field{margin-top:16px}.row-fields{display:grid;grid-template-columns:1fr 1fr;gap:12px}.exefixed{border-radius:9px;padding:11px 10px;min-height:44px;background:#f4f6fb;color:#465672;font-size:12px;display:flex;align-items:center}
-button{font-family:inherit;cursor:pointer}button.primary{width:100%;min-height:51px;border:0;border-radius:11px;background:#285de5;color:white;font-size:16px;font-weight:760;margin-top:17px;box-shadow:0 4px 12px rgba(40,93,229,.16)}button.primary:disabled{background:#a8b8dc;box-shadow:none}
-.banner{background:#eff5ff;border:1px solid #dfe9fa;color:#465b83;padding:12px 13px;border-radius:11px;font-size:12px;line-height:1.8;margin:13px 0}
-#progress{font-size:13px;color:#4464a7;margin:8px 0 0;min-height:19px}#progress:empty{display:none}
-.result{padding:13px 0;border-bottom:1px solid #edf0f5}.result:last-child{border-bottom:none;padding-bottom:0}
-.result-head{display:flex;gap:12px;align-items:flex-start}.result-thumb{width:88px;height:88px;border-radius:10px;object-fit:cover;background:#e9eef6;flex-shrink:0}
-.result-info{min-width:0;flex:1}.filename{font-size:14px;font-weight:750;overflow-wrap:anywhere;line-height:1.5}.status{font-size:12px;line-height:1.65;color:#4267a2;margin-top:5px}.status.error{color:#d54545}
-.actions{display:flex;gap:8px;flex-wrap:wrap;margin:12px 0 0}.actions button,.actions a{font-size:13px;padding:10px 12px;border:0;border-radius:9px;line-height:1.3;text-decoration:none;font-weight:700}.photo{background:#285de5;color:#fff}.share{background:#edf3ff;color:#2157b5}.dl{background:#f1f3f7;color:#3b4555}
-.foot{margin:20px 0 0;color:#8993a3;font-size:12px;line-height:1.7;text-align:center}.foot a{color:#627baa}
-.viewer{position:fixed;inset:0;background:rgba(11,16,25,.97);z-index:9999;color:#fff;display:flex;flex-direction:column;align-items:center;padding:env(safe-area-inset-top) 14px env(safe-area-inset-bottom);overflow:auto}
-.viewer[hidden]{display:none!important}.viewer-top{width:100%;max-width:720px;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:15px 0;font-size:13px}.viewer-top button{border:0;border-radius:8px;background:#333a49;color:white;padding:10px 13px;font-size:14px}.viewer-inner{flex:1;min-height:0;display:flex;align-items:center;justify-content:center;width:100%;padding:6px 0 18px}.viewer-inner img{display:block;max-width:100%;max-height:calc(100dvh - 155px);width:auto;height:auto;object-fit:contain;-webkit-touch-callout:default;user-select:auto;-webkit-user-select:auto}.viewer-hint{font-size:12px;color:#c0c9d9;text-align:center;padding:0 0 15px;line-height:1.6}
-@media(max-width:380px){.row-fields{grid-template-columns:1fr}body{padding:17px 12px 30px}.result-thumb{width:70px;height:70px}}@media(prefers-reduced-motion:no-preference){button:active{transform:scale(.985)}}
+:root{font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",sans-serif;color:#172133;background:#f8f9fc;-webkit-text-size-adjust:100%}
+*{box-sizing:border-box}
+body{margin:0;padding:env(safe-area-inset-top) 16px 44px;min-height:100vh}
+main{width:100%;max-width:500px;margin:0 auto;padding-top:clamp(30px,9vh,82px)}
+h1{font-size:29px;letter-spacing:-.7px;font-weight:750;line-height:1.25;text-align:center;margin:0 0 28px}
+.panel{background:white;border:1px solid #e7eaf1;border-radius:20px;padding:18px;box-shadow:0 6px 25px rgba(27,45,88,.035)}
+.filebox{display:flex;align-items:center;justify-content:center;flex-direction:column;gap:7px;min-height:155px;border:1.5px dashed #c5cee0;border-radius:14px;background:#fbfcff;color:#344465;cursor:pointer;user-select:none;-webkit-tap-highlight-color:transparent;padding:18px;text-align:center}
+.filebox:active{background:#f0f5ff}
+.filebox svg{display:block;width:30px;height:30px;color:#3b69dc;margin-bottom:4px}
+.filebox .action{font-size:16px;font-weight:680}.filebox .selected{color:#7b8495;font-size:12px;line-height:1.5;max-width:100%;overflow-wrap:anywhere}
+input[type=file]{position:absolute;width:1px;height:1px;opacity:0;overflow:hidden}
+button{font-family:inherit;cursor:pointer}
+.primary{display:block;width:100%;height:52px;margin-top:15px;border:0;border-radius:12px;background:#3568e8;color:#fff;font-size:16px;font-weight:750;transition:background .15s}
+.primary:disabled{background:#a6b8e7;cursor:default}
+#progress{margin:13px 0 0;font-size:13px;color:#687891;text-align:center;line-height:1.6}
+#progress:empty{display:none}
+#resultCard{margin-top:17px}
+#resultCard[hidden],.viewer[hidden]{display:none!important}
+.result{border-bottom:1px solid #e9edf3;padding:4px 0 18px;margin-bottom:18px}.result:last-child{border:none;padding-bottom:0;margin-bottom:0}
+.image-preview{width:100%;height:auto;max-height:480px;object-fit:contain;background:#f2f4f7;border-radius:12px;display:block}
+.result-head{display:flex;gap:10px;justify-content:space-between;align-items:center;margin:12px 0 2px}
+.filename{min-width:0;font-weight:620;color:#3b475a;white-space:nowrap;text-overflow:ellipsis;overflow:hidden;font-size:13px;flex:1}
+.status{color:#5f7d63;font-size:12px;white-space:nowrap}.status.error{color:#ce3f48}
+.actions{display:flex;gap:10px;margin-top:12px}
+.actions button,.actions a{flex:1;min-height:43px;border-radius:11px;display:flex;align-items:center;justify-content:center;font-size:14px;font-weight:700;text-decoration:none;border:0}
+.photo{background:#3568e8;color:#fff}.dl{color:#3568e8;background:#edf2ff}
+.switch{display:block;border:0;background:none;color:#8a92a2;font-size:12px;padding:10px 0 0;width:100%;text-align:center}
+.viewer{position:fixed;inset:0;z-index:999;background:rgba(0,0,0,.96);color:white;display:flex;flex-direction:column;padding:env(safe-area-inset-top) 14px env(safe-area-inset-bottom)}
+.viewer-top{display:flex;align-items:center;justify-content:space-between;font-size:14px;padding:16px 2px;gap:12px}
+.viewer-top button{border:0;border-radius:10px;background:#333;color:white;padding:10px 15px;font-size:13px}
+.viewer-inner{display:flex;align-items:center;justify-content:center;flex:1;min-height:0;width:100%}
+.viewer-inner img{display:block;max-width:100%;max-height:100%;object-fit:contain;-webkit-touch-callout:default}
+@media(prefers-reduced-motion:no-preference){.primary:active,.photo:active{transform:scale(.99)}}
 </style>
 </head>
 <body>
 <main>
-<span class="kicker">图片处理 · 纯本地 · V6.0（动画 WebP 隐藏帧版）</span>
-<h1>图片还原工具</h1>
-<p class="lead">识别真正文件格式，支持把伪装成 .jpg 的动画 WebP 提取成静态图片，同时兼容 APNG 隐藏帧和小番茄像素解混淆。所有处理在 iPhone 浏览器本地完成，不上传图片。</p>
-<div class="card">
-  <div class="section-title">① 选择图片</div>
-  <input type="file" id="files" accept="image/*,.png,.jpg,.jpeg,.webp,.bmp,.gif,.apng" multiple>
-  <div class="field">
-    <label for="mode">② 处理方式</label>
-    <select id="mode">
-      <option value="compare">智能识别（推荐：自动提取隐藏帧）</option>
-      <option value="webp">动画 WebP：提取第 2 帧 / 指定帧</option>
-      <option value="webp_tomato">动画 WebP：提取帧后再像素解混淆</option>
-      <option value="site">参考网站式解混淆（Canvas + JPEG 中间步骤）</option>
-      <option value="apng">仅提取 APNG 指定帧</option>
-      <option value="tomato">原 EXE 解混淆（兼容旧版）</option>
-      <option value="reverse">EXE 混淆操作（Restore=false，供排查）</option>
-      <option value="both">APNG 隐藏帧 + EXE 解混淆</option>
-      <option value="both_reverse">APNG 隐藏帧 + EXE 混淆操作</option>
-      <option value="raw">不进行混淆处理（转 PNG）</option>
-    </select>
-    <p class="helper" id="modeHelp">自动检测真正的 WebP/APNG 动画，优先提取隐藏帧；普通图片再显示小番茄解混淆候选。</p>
-  </div>
-  <div class="field">
-    <label for="sourceFrame">③ 图片读取方式</label>
-    <select id="sourceFrame">
-      <option value="auto">智能选择：动画图提取第 2 帧</option>
-      <option value="native">与参考网站一样：Safari 直接读取</option>
-      <option value="first">动画图第 1 帧</option>
-      <option value="second">动画图第 2 帧（隐藏图）</option>
-      <option value="last">动画图最后一帧</option>
-    </select>
-    <p class="helper">你提供的样本虽然名为 .jpg，但实际是双帧 WebP：第 1 帧是封面，第 2 帧是隐藏图。此类文件只需提取帧，无需像素解混淆。</p>
-  </div>
-  <div class="row-fields field">
-    <div><label for="layers">操作次数（EXE 通常一次）</label><select id="layers"><option value="1">1 次（默认）</option><option value="2">2 次</option><option value="3">3 次</option><option value="4">4 次</option><option value="5">5 次</option></select></div>
-    <div class="exenote"><label>算法</label><div class="exefixed">Gilbert 曲线 + 黄金比例偏移</div></div>
-  </div>
-  <p class="helper">仅当图片本身经过像素重排时才需要「操作次数」。动画 WebP 隐藏帧模式会跳过 Gilbert 处理，避免越解越乱。</p>
-  <button class="primary" id="go" type="button">开始生成候选图</button>
-  <div id="progress" aria-live="polite"></div>
+<h1>图片还原</h1>
+<div class="panel">
+<label class="filebox" for="files">
+<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="3"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="m21 15-5-5L5 21"/></svg>
+<span class="action">选择图片</span><span class="selected" id="selection">可一次选择多张</span>
+</label>
+<input type="file" id="files" accept="image/*,.jpg,.jpeg,.png,.webp,.apng,.gif,.bmp" multiple>
+<button class="primary" id="go" type="button">一键还原</button>
+<div id="progress" aria-live="polite"></div>
 </div>
-<div class="banner">✅ <strong>本次实测发现：</strong>名称以 <code>.jpg</code> 结尾的图片可能实际是 <strong>动画 WebP</strong>。样本内部存在两帧，封面在第 1 帧，隐藏画面在第 2 帧。V6.0 直接读取文件头并独立解码动画帧，不把第二帧错误地当成 Gilbert 混淆图。<br><strong>其他图片：</strong>仍保留 APNG 提取与小番茄像素解混淆。</div>
-<div class="banner">📱 <strong>保存到 iPhone 相册：</strong>点击处理结果下方的“存到相册”，长按大图后选择“存储到照片”。也支持系统分享和下载 PNG 文件。</div>
-<div class="card" id="resultCard" hidden><div class="section-title">还原结果 · 点击保存到相册</div><div id="results"></div></div>
-<div class="foot">纯前端，本地处理 · APNG：UPNG.js / pako · 动画 WebP：RIFF / ANMF 帧提取<br>像素置换参考 iris10086/pic-scramble (MIT)，普通小番茄混淆保留</div>
+<div class="panel" id="resultCard" hidden><div id="results"></div></div>
 </main>
-<div class="viewer" id="viewer" hidden role="dialog" aria-modal="true" aria-label="保存图片到相册">
-  <div class="viewer-top"><span>长按图片 → 存储到照片</span><button type="button" id="closeViewer">关闭</button></div>
-  <div class="viewer-inner"><img id="viewerImage" alt="还原图，可长按保存"></div>
-  <div class="viewer-hint">如长按不显示保存选项，请返回后点击“系统分享”。</div>
+<div class="viewer" id="viewer" hidden role="dialog" aria-modal="true" aria-label="保存图片">
+<div class="viewer-top"><span>长按图片存储到照片</span><button type="button" id="closeViewer">关闭</button></div>
+<div class="viewer-inner"><img id="viewerImage" alt="可长按保存的还原图片"></div>
 </div>
 <script>
 /*! pako 2.1.0 https://github.com/nodeca/pako @license (MIT AND Zlib) */
@@ -911,13 +887,10 @@ UPNG.encode.alphaMul = function(img, roundA) {
 
 
 </script>
+
 <script>
 'use strict';
 const input=document.getElementById('files');
-const modeEl=document.getElementById('mode');
-const modeHelp=document.getElementById('modeHelp');
-const layerEl=document.getElementById('layers');
-const sourceEl=document.getElementById('sourceFrame');
 const go=document.getElementById('go');
 const progress=document.getElementById('progress');
 const results=document.getElementById('results');
@@ -925,9 +898,10 @@ const resultCard=document.getElementById('resultCard');
 const viewer=document.getElementById('viewer');
 const viewerImage=document.getElementById('viewerImage');
 const resultUrls=[];
-modeEl.addEventListener('change',()=>{
- const hints={compare:'优先识别双帧 WebP / APNG，直接提取隐藏帧；如果不是动画图，输出原始画面和小番茄解混淆候选。',webp:'只提取动画 WebP 帧，不进行任何像素重排；可处理扩展名伪装成 JPG 的 WebP。',webp_tomato:'先提取 WebP 动画帧，再进行 Gilbert 逆向像素重排；仅用于双重混淆。',site:'独立按开源网站的 Gilbert 曲线和黄金比例偏移解混淆；多次操作间模拟 JPEG 保存。',apng:'仅提取指定 APNG 帧，不做像素重排。',tomato:'采用 EXE 的 Restore=true 循环置换。',reverse:'采用 EXE 的 Restore=false 正向置换。',both:'APNG 帧提取后使用 EXE 逆向操作。',both_reverse:'APNG 帧提取后使用 EXE 正向操作。',raw:'按所选读取方式输出原始画面，不进行像素置换。'};
- modeHelp.textContent=hints[modeEl.value];
+input.addEventListener('change',()=>{
+ const fs=Array.from(input.files||[]);
+ document.getElementById('selection').textContent=fs.length===0?'可一次选择多张':fs.length===1?fs[0].name:'已选择 '+fs.length+' 张图片';
+ progress.textContent='';
 });
 function closePhoto(){viewer.hidden=true;viewerImage.removeAttribute('src');document.body.style.overflow='';}
 document.getElementById('closeViewer').addEventListener('click',closePhoto);
@@ -1159,121 +1133,113 @@ function tomatoDecrypt(canvas,times){return exeShiftPixels(canvas,true,times);}
 function tomatoReverse(canvas,times){return exeShiftPixels(canvas,false,times);}
 function cloneCanvas(canvas){const out=document.createElement('canvas');out.width=canvas.width;out.height=canvas.height;out.getContext('2d').drawImage(canvas,0,0);return out;}
 function canvasToBlob(canvas){return new Promise((resolve,reject)=>canvas.toBlob(b=>b?resolve(b):reject(new Error('PNG 输出失败')),'image/png'));}
-function outputItem(file,blob,method,dim){
+
+// 根据相邻像素的平滑程度比较还原前后图像；无法绝对判断时保留切换入口。
+function coherence(canvas){
+ const w=canvas.width,h=canvas.height;
+ if(w<2||h<2)return Infinity;
+ const data=canvas.getContext('2d',{willReadFrequently:true}).getImageData(0,0,w,h).data;
+ const step=Math.max(1,Math.ceil(Math.sqrt(w*h/85000)));
+ let total=0,count=0;
+ const dx=step*4,dy=w*step*4;
+ for(let y=0;y<h-step;y+=step){
+  for(let x=0;x<w-step;x+=step){
+   const p=(y*w+x)*4,q=p+dx,r=p+dy;
+   if(data[p+3]<160||data[q+3]<160||data[r+3]<160)continue;
+   const d1=Math.abs(data[p]-data[q])+Math.abs(data[p+1]-data[q+1])+Math.abs(data[p+2]-data[q+2]);
+   const d2=Math.abs(data[p]-data[r])+Math.abs(data[p+1]-data[r+1])+Math.abs(data[p+2]-data[r+2]);
+   total+=d1+d2;count+=2;
+  }
+ }
+ return count?total/count:Infinity;
+}
+function outputItem(file,blob,altBlob){
  const url=URL.createObjectURL(blob);resultUrls.push(url);
  const row=document.createElement('div');row.className='result';
+ const img=document.createElement('img');img.className='image-preview';img.src=url;img.alt='还原结果';
  const head=document.createElement('div');head.className='result-head';
- const pic=document.createElement('img');pic.className='result-thumb';pic.src=url;pic.alt='候选处理预览';
- const info=document.createElement('div');info.className='result-info';
- const filename=document.createElement('div');filename.className='filename';filename.textContent=file.name;
- const status=document.createElement('div');status.className='status';status.textContent=method+' · '+dim+' · 请检查预览是否正确';
- info.append(filename,status);head.append(pic,info);row.append(head);
+ const name=document.createElement('div');name.className='filename';name.textContent=file.name;
+ const status=document.createElement('div');status.className='status';status.textContent='已完成';
+ head.append(name,status);
  const actions=document.createElement('div');actions.className='actions';
- const photo=document.createElement('button');photo.type='button';photo.className='photo';photo.textContent='存到相册';photo.onclick=()=>showPhoto(url);actions.append(photo);
- const safeMethod=method.replace(/[^\w\u4e00-\u9fff]+/g,'_').slice(0,28);const outName=file.name.replace(/\.[^.]+$/,'')+'_'+safeMethod+'.png';
- if(typeof navigator.share==='function'&&typeof File==='function'){
-  const share=document.createElement('button');share.type='button';share.className='share';share.textContent='系统分享';share.onclick=()=>{
-   try{const f=new File([blob],outName,{type:'image/png'});
-    if(typeof navigator.canShare==='function'&&!navigator.canShare({files:[f]})){showPhoto(url);return;}
-    navigator.share({files:[f]}).catch(e=>{if(e.name!=='AbortError')showPhoto(url);});
-   }catch(e){showPhoto(url);}
-  };actions.append(share);
+ const save=document.createElement('button');save.type='button';save.className='photo';save.textContent='保存到相册';
+ const download=document.createElement('a');download.className='dl';download.textContent='下载 PNG';
+ const downloadName=file.name.replace(/\.[^.]+$/,'')+'_还原.png';
+ let currentUrl=url;
+ save.onclick=()=>showPhoto(currentUrl);
+ download.href=url;download.download=downloadName;
+ actions.append(save,download);
+ row.append(img,head,actions);
+ if(altBlob){
+  const altUrl=URL.createObjectURL(altBlob);resultUrls.push(altUrl);
+  const toggle=document.createElement('button');toggle.type='button';toggle.className='switch';toggle.textContent='查看另一种结果';
+  let showingAlt=false;
+  toggle.addEventListener('click',()=>{
+   showingAlt=!showingAlt;currentUrl=showingAlt?altUrl:url;
+   img.src=currentUrl;download.href=currentUrl;
+   toggle.textContent=showingAlt?'返回推荐结果':'查看另一种结果';
+  });
+  row.append(toggle);
  }
- const a=document.createElement('a');a.className='dl';a.href=url;a.download=outName;a.textContent='下载 PNG';actions.append(a);
- row.append(actions);results.append(row);
+ results.append(row);
 }
 function errorItem(file,message){
  const row=document.createElement('div');row.className='result';
  const name=document.createElement('div');name.className='filename';name.textContent=file.name;
- const err=document.createElement('div');err.className='status error';err.textContent='未处理：'+message;
- row.append(name,err);results.append(row);
+ const status=document.createElement('div');status.className='status error';status.textContent='失败';
+ const head=document.createElement('div');head.className='result-head';head.append(name,status);
+ const hint=document.createElement('div');hint.style.cssText='font-size:12px;color:#a14e54;margin-top:4px;overflow-wrap:anywhere';hint.textContent=message;
+ row.append(head,hint);results.append(row);
 }
-async function processOne(file,mode,layers){
- const buf=await file.arrayBuffer(),mime=detectImageType(buf);
- if(!mime)throw new Error('文件头不是常见图片格式，请使用原文件。');
+async function restoreOne(file){
+ const buf=await file.arrayBuffer();
+ const mime=detectImageType(buf);
+ if(!mime)throw new Error('无法识别图片格式，请选择原始文件');
  const webp=mime==='image/webp'?parseAnimatedWebp(buf):null;
  const apng=mime==='image/png'&&hasApng(buf);
- const animated=!!(webp||apng),kind=webp?'动画 WebP':apng?'APNG':'普通图片';
- const disguised=webp&&!/\.webp$/i.test(file.name)?'（扩展名伪装：实际为 WebP）':'';
- const chosen=sourceEl.value;
- let native=null,apngDecoded=null;
- async function nativeCanvas(){if(!native)native=await loadOriginalCanvas(file,buf,mime);return native;}
- async function frameCanvas(i){
-  if(webp)return decodeWebpFrame(webp,i);
-  if(!apng)throw new Error('此图片没有 WebP/APNG 动画帧');
-  if(!apngDecoded){
-   const info=UPNG.decode(buf);if(info.width*info.height>8000000)throw new Error('APNG 原始尺寸超过 800 万像素');
-   const all=UPNG.toRGBA8(info);if(!all||all.length<2)throw new Error('APNG 少于两帧');
-   apngDecoded={all,w:info.width,h:info.height};
-  }
-  if(i<0||i>=apngDecoded.all.length)throw new Error('没有请求的 APNG 帧');
-  return fromRawFrame(new Uint8Array(apngDecoded.all[i]),apngDecoded.w,apngDecoded.h);
+ let canvas;
+ if(webp && webp.frames.length>=2){
+  canvas=await decodeWebpFrame(webp,1);
+ }else if(apng){
+  const info=UPNG.decode(buf);
+  if(info.width*info.height>8000000)throw new Error('图片尺寸过大');
+  const frames=UPNG.toRGBA8(info);
+  if(frames.length<2)throw new Error('动画图片未找到隐藏帧');
+  canvas=fromRawFrame(new Uint8Array(frames[1]),info.width,info.height);
+ }else{
+  canvas=await loadOriginalCanvas(file,buf,mime);
  }
- function frameCount(){if(webp)return webp.frames.length;
-  if(!apngDecoded){const info=UPNG.decode(buf);if(info.width*info.height>8000000)throw new Error('APNG 过大');apngDecoded={all:UPNG.toRGBA8(info),w:info.width,h:info.height};}
-  return apngDecoded.all.length;
- }
- async function sourceCanvas(which){
-  if(which==='native')return nativeCanvas();
-  if(!animated)throw new Error('此文件不是动画 WebP/APNG，请选择 Safari 直接读取');
-  const n=frameCount(),i=which==='first'?0:which==='second'?1:which==='last'?n-1:-1;
-  if(i<0||i>=n)throw new Error('该动画没有所选帧');
-  return frameCanvas(i);
- }
- async function emit(canvas,label){
-  await pauseForPaint();const blob=await canvasToBlob(canvas);
-  outputItem(file,blob,label,canvas.width+'×'+canvas.height);
- }
- const selected=chosen==='auto'?(animated?'second':'native'):chosen;
- const lbl={native:'Safari 原生读取',first:'第 1 帧',second:'第 2 帧（隐藏帧）',last:'最后一帧'};
- if(mode==='webp'||mode==='webp_tomato'){
-  if(!webp)throw new Error('不是动画 WebP。当前文件类型为 '+mime);
-  const src=chosen==='auto'?'second':selected;
-  if(src==='native')throw new Error('请选择第 2 帧或最后一帧；Safari 原生读取无法保证取到隐藏帧');
-  const canvas=await sourceCanvas(src);
-  if(mode==='webp')return emit(canvas,'动画 WebP '+lbl[src]+'直接提取'+disguised+' · 无像素重排');
-  return emit(await referenceShift(canvas,true,layers),'动画 WebP '+lbl[src]+' + 小番茄解混淆 ×'+layers);
- }
- if(mode==='compare'){
-  if(animated){
-   const n=frameCount();
-   const src=selected==='native'?'native':selected;
-   await emit(await sourceCanvas(src),kind+' '+lbl[src]+disguised+' · 直接提取，无像素重排');
-   if(chosen==='auto'&&n>2)await emit(await frameCanvas(n-1),kind+' 第 '+n+' 帧（末帧） · 直接提取');
-   progress.textContent='检测到 '+kind+'（'+n+' 帧）'+disguised+'。已直接提取隐藏帧，不使用 Gilbert 重排。';
-   return;
-  }
-  const canvas=await nativeCanvas();
-  await emit(canvas,'原图 · 未执行像素变换');
-  return emit(await referenceShift(cloneCanvas(canvas),true,layers),'普通图片 · 网站式小番茄解混淆 ×'+layers);
- }
- if(mode==='apng'&&!apng)throw new Error('此文件并非 APNG，请改选“动画 WebP：提取第 2 帧”');
- const forceFrame=(mode==='apng'||mode==='both'||mode==='both_reverse')? 'last':'native';
- const source=chosen==='auto'?forceFrame:selected;
- const canvas=await sourceCanvas(source);
- const label=kind+' '+lbl[source]+disguised;
- if(mode==='site')return emit(await referenceShift(canvas,true,layers),label+' · 网站式解混淆 ×'+layers);
- if(mode==='tomato'||mode==='both')return emit(tomatoDecrypt(canvas,layers),label+' · EXE 逆向 ×'+layers);
- if(mode==='reverse'||mode==='both_reverse')return emit(tomatoReverse(canvas,layers),label+' · EXE 正向 ×'+layers);
- return emit(canvas,label+' · 无像素重排');
+ await pauseForPaint();
+ // 对普通静态图片自动尝试一次小番茄逆向还原，优先保留更连贯的画面。
+ // 对动画隐藏帧只在明显改善时解混淆，避免再次扰乱已经正常的隐藏帧。
+ let alternative=null;
+ try{
+  const originalScore=coherence(canvas);
+  const decoded=await referenceShift(cloneCanvas(canvas),true,1);
+  const decodedScore=coherence(decoded);
+  const improvement=decodedScore/originalScore;
+  const useDecoded=Number.isFinite(improvement)&&improvement<(webp||apng?0.73:0.90);
+  const ambiguous=!(webp||apng)&&Number.isFinite(improvement)&&improvement>=0.80&&improvement<=1.10;
+  if(useDecoded){alternative=ambiguous?await canvasToBlob(canvas):null;canvas=decoded;}
+  else if(ambiguous){alternative=await canvasToBlob(decoded);}
+ }catch(err){console.warn('图片自动重排不可用',err);}
+ outputItem(file,await canvasToBlob(canvas),alternative);
 }
 go.addEventListener('click',async()=>{
  const files=Array.from(input.files||[]);
- if(!files.length){alert('请先选择图片');return;}
- const layers=Number(layerEl.value),mode=modeEl.value;
- if(!Number.isInteger(layers)||layers<1||layers>5)return;
- go.disabled=true;go.textContent='正在生成…';
- for(const url of resultUrls)URL.revokeObjectURL(url);resultUrls.length=0;
- results.replaceChildren();resultCard.hidden=false;
+ if(!files.length){input.click();return;}
+ go.disabled=true;go.textContent='还原中…';
+ for(const url of resultUrls)URL.revokeObjectURL(url);
+ resultUrls.length=0;results.replaceChildren();resultCard.hidden=false;
  try{
+  let errors=0;
   for(let i=0;i<files.length;i++){
-   progress.textContent='正在处理第 '+(i+1)+' / '+files.length+' 张：'+files[i].name;
+   progress.textContent='正在处理 '+(i+1)+' / '+files.length;
    await pauseForPaint();
-   try{await processOne(files[i],mode,layers);}catch(e){errorItem(files[i],e&&e.message?e.message:String(e));}
+   try{await restoreOne(files[i]);}catch(e){errors++;errorItem(files[i],e&&e.message?e.message:String(e));}
   }
-  progress.textContent='处理完成（'+files.length+' 张）。动画 WebP/APNG 的隐藏帧已优先提取；若结果不正确，可在“图片读取方式”选择其他帧。';
- }finally{go.disabled=false;go.textContent='开始生成候选图';}
+  progress.textContent=errors?('完成 '+(files.length-errors)+' 张，失败 '+errors+' 张'):'已完成 '+files.length+' 张';
+ }finally{go.disabled=false;go.textContent='一键还原';}
 });
 </script>
-</body>
-</html>
+</body></html>
