@@ -2,76 +2,69 @@
 <html lang="zh-CN">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1">
-<title>伪装图还原</title>
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="color-scheme" content="light">
+<title>图片还原工具 · APNG & 小番茄</title>
 <style>
-*{box-sizing:border-box}
-body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","Microsoft YaHei",sans-serif;
-     margin:0;padding:14px;background:#f2f2f7;color:#1c1c1e;-webkit-text-size-adjust:100%}
-h1{font-size:20px;margin:4px 0 6px}
-.sub{font-size:13px;color:#6c6c70;margin:0 0 14px;line-height:1.5}
-.card{background:#fff;border-radius:14px;padding:16px;margin-bottom:14px;
-      box-shadow:0 1px 3px rgba(0,0,0,.07)}
-input[type=file]{width:100%;font-size:15px;padding:10px 0}
-button.main{display:block;width:100%;padding:15px;font-size:17px;font-weight:600;border:0;
-      border-radius:12px;background:#007aff;color:#fff;margin-top:12px}
-button.main:disabled{background:#c7c7cc}
-.item{display:flex;gap:12px;align-items:center;padding:12px 0;border-bottom:1px solid #f0f0f2}
-.item:last-child{border-bottom:0}
-.item img{width:64px;height:64px;object-fit:cover;border-radius:8px;background:#eee;flex:none}
-.info{flex:1;min-width:0}
-.nm{font-size:14px;font-weight:600;word-break:break-all}
-.st{font-size:13px;margin-top:3px}
-.ok{color:#007aff}.skip{color:#8e8e93}.err{color:#ff3b30}
-a.dl{display:inline-block;margin-top:6px;padding:8px 14px;border-radius:8px;
-     background:#007aff;color:#fff;font-size:14px;text-decoration:none}
-.tip{background:#fff9e6;border-left:3px solid #ffcc00;padding:10px 12px;font-size:13px;
-     border-radius:6px;line-height:1.6;margin-bottom:14px;color:#6b5900}
-
-/* iPhone 照片保存：预览原图，长按即可保存到照片图库 */
-.actions{display:flex;flex-wrap:wrap;gap:7px;margin-top:8px}
-.actions .dl,.actions button{display:inline-flex;align-items:center;justify-content:center;
-  margin-top:0;padding:9px 12px;border-radius:8px;border:0;font-size:14px;
-  font-weight:600;text-decoration:none;cursor:pointer;line-height:1.4}
-.actions .photo{background:#007aff;color:#fff}
-.actions .share{background:#e6f0ff;color:#005ac2}
-.actions .dl{background:#f2f2f7;color:#424246}
-.photo-hint{font-size:12px;line-height:1.55;color:#6c6c70;margin-top:6px}
-.viewer{position:fixed;inset:0;z-index:9999;background:rgba(12,12,18,.96);
-  display:flex;flex-direction:column;align-items:center;padding:env(safe-area-inset-top) 14px env(safe-area-inset-bottom);
-  color:#fff;overflow:auto}
-.viewer[hidden]{display:none!important}
-.viewer-top{width:100%;max-width:680px;display:flex;align-items:center;justify-content:space-between;
-  padding:15px 0;gap:12px;font-size:14px;line-height:1.5}
-.viewer-top button{border:0;border-radius:9px;padding:10px 15px;background:#36363a;color:#fff;font-size:15px}
-.viewer-picture{display:flex;flex:1;min-height:0;width:100%;justify-content:center;align-items:center;padding:10px 0 20px}
-.viewer-picture img{display:block;max-width:100%;max-height:calc(100dvh - 160px);width:auto;height:auto;
-  object-fit:contain;-webkit-touch-callout:default;user-select:auto;-webkit-user-select:auto}
-.viewer-help{padding:6px 10px 12px;color:#c7c7cc;font-size:12px;text-align:center;line-height:1.6}
+:root{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif;color:#202735;background:#f4f6fa;-webkit-text-size-adjust:100%;}
+*{box-sizing:border-box}body{margin:0;padding:22px 15px 38px;min-height:100vh}main{max-width:720px;margin:0 auto}
+.kicker{display:inline-flex;align-items:center;gap:6px;background:#e8eeff;color:#3256be;font-size:12px;font-weight:700;padding:6px 10px;border-radius:100px;letter-spacing:.03em}
+h1{font-size:25px;line-height:1.25;margin:13px 0 8px;font-weight:760;letter-spacing:-.5px}
+.lead{font-size:14px;color:#687284;line-height:1.75;margin:0 0 17px}
+.card{background:white;border:1px solid #e7ebf2;border-radius:17px;padding:18px;margin:0 0 13px;box-shadow:0 3px 15px rgba(24,37,65,.035)}
+.section-title{font-size:15px;font-weight:750;margin:0 0 11px}.helper{font-size:12px;color:#7c8799;line-height:1.7;margin:8px 0 0}
+input[type=file]{display:block;width:100%;font-size:14px;line-height:1.6;color:#42506a;min-height:45px}
+select,input[type=number]{font-family:inherit;border:1px solid #d5deea;border-radius:9px;padding:10px 11px;background:#fff;font-size:15px;color:#25344a;width:100%;min-height:44px}
+label{display:block;color:#49576b;font-weight:650;font-size:13px;margin:0 0 7px}
+.field{margin-top:16px}.row-fields{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+button{font-family:inherit;cursor:pointer}button.primary{width:100%;min-height:51px;border:0;border-radius:11px;background:#285de5;color:white;font-size:16px;font-weight:760;margin-top:17px;box-shadow:0 4px 12px rgba(40,93,229,.16)}button.primary:disabled{background:#a8b8dc;box-shadow:none}
+.banner{background:#eff5ff;border:1px solid #dfe9fa;color:#465b83;padding:12px 13px;border-radius:11px;font-size:12px;line-height:1.8;margin:13px 0}
+#progress{font-size:13px;color:#4464a7;margin:8px 0 0;min-height:19px}#progress:empty{display:none}
+.result{padding:13px 0;border-bottom:1px solid #edf0f5}.result:last-child{border-bottom:none;padding-bottom:0}
+.result-head{display:flex;gap:12px;align-items:flex-start}.result-thumb{width:88px;height:88px;border-radius:10px;object-fit:cover;background:#e9eef6;flex-shrink:0}
+.result-info{min-width:0;flex:1}.filename{font-size:14px;font-weight:750;overflow-wrap:anywhere;line-height:1.5}.status{font-size:12px;line-height:1.65;color:#4267a2;margin-top:5px}.status.error{color:#d54545}
+.actions{display:flex;gap:8px;flex-wrap:wrap;margin:12px 0 0}.actions button,.actions a{font-size:13px;padding:10px 12px;border:0;border-radius:9px;line-height:1.3;text-decoration:none;font-weight:700}.photo{background:#285de5;color:#fff}.share{background:#edf3ff;color:#2157b5}.dl{background:#f1f3f7;color:#3b4555}
+.foot{margin:20px 0 0;color:#8993a3;font-size:12px;line-height:1.7;text-align:center}.foot a{color:#627baa}
+.viewer{position:fixed;inset:0;background:rgba(11,16,25,.97);z-index:9999;color:#fff;display:flex;flex-direction:column;align-items:center;padding:env(safe-area-inset-top) 14px env(safe-area-inset-bottom);overflow:auto}
+.viewer[hidden]{display:none!important}.viewer-top{width:100%;max-width:720px;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:15px 0;font-size:13px}.viewer-top button{border:0;border-radius:8px;background:#333a49;color:white;padding:10px 13px;font-size:14px}.viewer-inner{flex:1;min-height:0;display:flex;align-items:center;justify-content:center;width:100%;padding:6px 0 18px}.viewer-inner img{display:block;max-width:100%;max-height:calc(100dvh - 155px);width:auto;height:auto;object-fit:contain;-webkit-touch-callout:default;user-select:auto;-webkit-user-select:auto}.viewer-hint{font-size:12px;color:#c0c9d9;text-align:center;padding:0 0 15px;line-height:1.6}
+@media(max-width:380px){.row-fields{grid-template-columns:1fr}body{padding:17px 12px 30px}.result-thumb{width:70px;height:70px}}@media(prefers-reduced-motion:no-preference){button:active{transform:scale(.985)}}
 </style>
 </head>
 <body>
-<h1>伪装图还原</h1>
-<p class="sub">选一张或多张伪装图(2帧 APNG)，取第 2 帧真图还原成普通静态图。<br>
-全部在手机本地处理，不联网、不上传。</p>
-
-<div class="tip"><b>iPhone 保存到「照片」：</b>还原完成后，点击「存到相册」，在弹出的大图上<b>长按图片</b>，再点「存储到照片 / 存储图像」。无需先下载到「文件」。仍保留「下载到文件」功能。</div>
-
+<main>
+<span class="kicker">图片处理 · 纯本地</span>
+<h1>图片还原工具</h1>
+<p class="lead">支持 APNG 隐藏帧提取、小番茄像素解混淆，也能组合处理。所有图片仅在本机浏览器中运算，不上传服务器。</p>
 <div class="card">
-  <input type="file" id="files" multiple accept="image/*">
-  <button class="main" id="go">还原</button>
-</div>
-
-<div class="card" id="out" style="display:none"></div>
-<div class="viewer" id="photoViewer" hidden role="dialog" aria-modal="true" aria-label="保存到照片">
-  <div class="viewer-top">
-    <span>长按下方图片 → 选择「存储到照片」</span>
-    <button type="button" id="closeViewer">关闭</button>
+  <div class="section-title">① 选择图片</div>
+  <input type="file" id="files" accept="image/*,.png,.jpg,.jpeg,.webp,.bmp,.gif" multiple>
+  <div class="field">
+    <label for="mode">② 处理方式</label>
+    <select id="mode">
+      <option value="auto">自动判断（推荐）</option>
+      <option value="apng">仅提取 APNG 隐藏帧</option>
+      <option value="tomato">小番茄解混淆（原图）</option>
+      <option value="both">先提取 APNG，再小番茄解混淆</option>
+    </select>
+    <p class="helper" id="modeHelp">APNG 图片提取最后一帧；普通图片按小番茄算法解混淆。如果 APNG 提取后仍然是乱图，请选“先提取 APNG，再小番茄”。</p>
   </div>
-  <div class="viewer-picture"><img id="fullImage" alt="还原的完整图片，长按保存到照片"></div>
-  <div class="viewer-help">如未出现保存选项，也可以使用「系统分享」再选择「存储图像」。</div>
+  <div class="row-fields field">
+    <div><label for="layers">小番茄解混淆次数</label><select id="layers"><option value="1">1 次（默认）</option><option value="2">2 次</option><option value="3">3 次</option><option value="4">4 次</option><option value="5">5 次</option></select></div>
+    <div><label for="key">偏移密钥（默认 1）</label><input type="number" id="key" min="0.001" max="1.617" step="0.001" value="1"></div>
+  </div>
+  <p class="helper">只有图片使用相同算法、尺寸和参数时，才能正确还原。密钥不是必需的：通常保持 1 即可。</p>
+  <button class="primary" id="go" type="button">开始还原</button>
+  <div id="progress" aria-live="polite"></div>
 </div>
-
+<div class="banner">📱 <strong>保存到 iPhone 相册：</strong>点击处理结果下方的“存到相册”，长按大图后选择“存储到照片”。也支持系统分享和下载 PNG 文件。</div>
+<div class="card" id="resultCard" hidden><div class="section-title">处理结果</div><div id="results"></div></div>
+<div class="foot">纯前端，不上传图片 · APNG 解码包含 UPNG.js / pako<br>小番茄算法参考 <a href="https://github.com/iris10086/pic-scramble" target="_blank" rel="noopener">iris10086/pic-scramble (MIT)</a></div>
+</main>
+<div class="viewer" id="viewer" hidden role="dialog" aria-modal="true" aria-label="保存图片到相册">
+  <div class="viewer-top"><span>长按图片 → 存储到照片</span><button type="button" id="closeViewer">关闭</button></div>
+  <div class="viewer-inner"><img id="viewerImage" alt="还原图，可长按保存"></div>
+  <div class="viewer-hint">如长按不显示保存选项，请返回后点击“系统分享”。</div>
+</div>
 <script>
 /*! pako 2.1.0 https://github.com/nodeca/pako @license (MIT AND Zlib) */
 !function(e,t){"object"==typeof exports&&"undefined"!=typeof module?t(exports):"function"==typeof define&&define.amd?define(["exports"],t):t((e="undefined"!=typeof globalThis?globalThis:e||self).pako={})}(this,(function(e){"use strict";var t=(e,t,i,n)=>{let a=65535&e|0,r=e>>>16&65535|0,o=0;for(;0!==i;){o=i>2e3?2e3:i,i-=o;do{a=a+t[n++]|0,r=r+a|0}while(--o);a%=65521,r%=65521}return a|r<<16|0};const i=new Uint32Array((()=>{let e,t=[];for(var i=0;i<256;i++){e=i;for(var n=0;n<8;n++)e=1&e?3988292384^e>>>1:e>>>1;t[i]=e}return t})());var n=(e,t,n,a)=>{const r=i,o=a+n;e^=-1;for(let i=a;i<o;i++)e=e>>>8^r[255&(e^t[i])];return-1^e};const a=16209;var r=function(e,t){let i,n,r,o,s,l,d,f,c,h,u,w,b,m,k,_,g,p,v,x,y,E,R,A;const Z=e.state;i=e.next_in,R=e.input,n=i+(e.avail_in-5),r=e.next_out,A=e.output,o=r-(t-e.avail_out),s=r+(e.avail_out-257),l=Z.dmax,d=Z.wsize,f=Z.whave,c=Z.wnext,h=Z.window,u=Z.hold,w=Z.bits,b=Z.lencode,m=Z.distcode,k=(1<<Z.lenbits)-1,_=(1<<Z.distbits)-1;e:do{w<15&&(u+=R[i++]<<w,w+=8,u+=R[i++]<<w,w+=8),g=b[u&k];t:for(;;){if(p=g>>>24,u>>>=p,w-=p,p=g>>>16&255,0===p)A[r++]=65535&g;else{if(!(16&p)){if(0==(64&p)){g=b[(65535&g)+(u&(1<<p)-1)];continue t}if(32&p){Z.mode=16191;break e}e.msg="invalid literal/length code",Z.mode=a;break e}v=65535&g,p&=15,p&&(w<p&&(u+=R[i++]<<w,w+=8),v+=u&(1<<p)-1,u>>>=p,w-=p),w<15&&(u+=R[i++]<<w,w+=8,u+=R[i++]<<w,w+=8),g=m[u&_];i:for(;;){if(p=g>>>24,u>>>=p,w-=p,p=g>>>16&255,!(16&p)){if(0==(64&p)){g=m[(65535&g)+(u&(1<<p)-1)];continue i}e.msg="invalid distance code",Z.mode=a;break e}if(x=65535&g,p&=15,w<p&&(u+=R[i++]<<w,w+=8,w<p&&(u+=R[i++]<<w,w+=8)),x+=u&(1<<p)-1,x>l){e.msg="invalid distance too far back",Z.mode=a;break e}if(u>>>=p,w-=p,p=r-o,x>p){if(p=x-p,p>f&&Z.sane){e.msg="invalid distance too far back",Z.mode=a;break e}if(y=0,E=h,0===c){if(y+=d-p,p<v){v-=p;do{A[r++]=h[y++]}while(--p);y=r-x,E=A}}else if(c<p){if(y+=d+c-p,p-=c,p<v){v-=p;do{A[r++]=h[y++]}while(--p);if(y=0,c<v){p=c,v-=p;do{A[r++]=h[y++]}while(--p);y=r-x,E=A}}}else if(y+=c-p,p<v){v-=p;do{A[r++]=h[y++]}while(--p);y=r-x,E=A}for(;v>2;)A[r++]=E[y++],A[r++]=E[y++],A[r++]=E[y++],v-=3;v&&(A[r++]=E[y++],v>1&&(A[r++]=E[y++]))}else{y=r-x;do{A[r++]=A[y++],A[r++]=A[y++],A[r++]=A[y++],v-=3}while(v>2);v&&(A[r++]=A[y++],v>1&&(A[r++]=A[y++]))}break}}break}}while(i<n&&r<s);v=w>>3,i-=v,w-=v<<3,u&=(1<<w)-1,e.next_in=i,e.next_out=r,e.avail_in=i<n?n-i+5:5-(i-n),e.avail_out=r<s?s-r+257:257-(r-s),Z.hold=u,Z.bits=w};const o=15,s=new Uint16Array([3,4,5,6,7,8,9,10,11,13,15,17,19,23,27,31,35,43,51,59,67,83,99,115,131,163,195,227,258,0,0]),l=new Uint8Array([16,16,16,16,16,16,16,16,17,17,17,17,18,18,18,18,19,19,19,19,20,20,20,20,21,21,21,21,16,72,78]),d=new Uint16Array([1,2,3,4,5,7,9,13,17,25,33,49,65,97,129,193,257,385,513,769,1025,1537,2049,3073,4097,6145,8193,12289,16385,24577,0,0]),f=new Uint8Array([16,16,16,16,17,17,18,18,19,19,20,20,21,21,22,22,23,23,24,24,25,25,26,26,27,27,28,28,29,29,64,64]);var c=(e,t,i,n,a,r,c,h)=>{const u=h.bits;let w,b,m,k,_,g,p=0,v=0,x=0,y=0,E=0,R=0,A=0,Z=0,S=0,T=0,O=null;const U=new Uint16Array(16),D=new Uint16Array(16);let I,B,N,C=null;for(p=0;p<=o;p++)U[p]=0;for(v=0;v<n;v++)U[t[i+v]]++;for(E=u,y=o;y>=1&&0===U[y];y--);if(E>y&&(E=y),0===y)return a[r++]=20971520,a[r++]=20971520,h.bits=1,0;for(x=1;x<y&&0===U[x];x++);for(E<x&&(E=x),Z=1,p=1;p<=o;p++)if(Z<<=1,Z-=U[p],Z<0)return-1;if(Z>0&&(0===e||1!==y))return-1;for(D[1]=0,p=1;p<o;p++)D[p+1]=D[p]+U[p];for(v=0;v<n;v++)0!==t[i+v]&&(c[D[t[i+v]]++]=v);if(0===e?(O=C=c,g=20):1===e?(O=s,C=l,g=257):(O=d,C=f,g=0),T=0,v=0,p=x,_=r,R=E,A=0,m=-1,S=1<<E,k=S-1,1===e&&S>852||2===e&&S>592)return 1;for(;;){I=p-A,c[v]+1<g?(B=0,N=c[v]):c[v]>=g?(B=C[c[v]-g],N=O[c[v]-g]):(B=96,N=0),w=1<<p-A,b=1<<R,x=b;do{b-=w,a[_+(T>>A)+b]=I<<24|B<<16|N|0}while(0!==b);for(w=1<<p-1;T&w;)w>>=1;if(0!==w?(T&=w-1,T+=w):T=0,v++,0==--U[p]){if(p===y)break;p=t[i+c[v]]}if(p>E&&(T&k)!==m){for(0===A&&(A=E),_+=x,R=p-A,Z=1<<R;R+A<y&&(Z-=U[R+A],!(Z<=0));)R++,Z<<=1;if(S+=1<<R,1===e&&S>852||2===e&&S>592)return 1;m=T&k,a[m]=E<<24|R<<16|_-r|0}}return 0!==T&&(a[_+T]=p-A<<24|64<<16|0),h.bits=E,0},h={Z_NO_FLUSH:0,Z_PARTIAL_FLUSH:1,Z_SYNC_FLUSH:2,Z_FULL_FLUSH:3,Z_FINISH:4,Z_BLOCK:5,Z_TREES:6,Z_OK:0,Z_STREAM_END:1,Z_NEED_DICT:2,Z_ERRNO:-1,Z_STREAM_ERROR:-2,Z_DATA_ERROR:-3,Z_MEM_ERROR:-4,Z_BUF_ERROR:-5,Z_NO_COMPRESSION:0,Z_BEST_SPEED:1,Z_BEST_COMPRESSION:9,Z_DEFAULT_COMPRESSION:-1,Z_FILTERED:1,Z_HUFFMAN_ONLY:2,Z_RLE:3,Z_FIXED:4,Z_DEFAULT_STRATEGY:0,Z_BINARY:0,Z_TEXT:1,Z_UNKNOWN:2,Z_DEFLATED:8};const{Z_FINISH:u,Z_BLOCK:w,Z_TREES:b,Z_OK:m,Z_STREAM_END:k,Z_NEED_DICT:_,Z_STREAM_ERROR:g,Z_DATA_ERROR:p,Z_MEM_ERROR:v,Z_BUF_ERROR:x,Z_DEFLATED:y}=h,E=16180,R=16190,A=16191,Z=16192,S=16194,T=16199,O=16200,U=16206,D=16209,I=e=>(e>>>24&255)+(e>>>8&65280)+((65280&e)<<8)+((255&e)<<24);function B(){this.strm=null,this.mode=0,this.last=!1,this.wrap=0,this.havedict=!1,this.flags=0,this.dmax=0,this.check=0,this.total=0,this.head=null,this.wbits=0,this.wsize=0,this.whave=0,this.wnext=0,this.window=null,this.hold=0,this.bits=0,this.length=0,this.offset=0,this.extra=0,this.lencode=null,this.distcode=null,this.lenbits=0,this.distbits=0,this.ncode=0,this.nlen=0,this.ndist=0,this.have=0,this.next=null,this.lens=new Uint16Array(320),this.work=new Uint16Array(288),this.lendyn=null,this.distdyn=null,this.sane=0,this.back=0,this.was=0}const N=e=>{if(!e)return 1;const t=e.state;return!t||t.strm!==e||t.mode<E||t.mode>16211?1:0},C=e=>{if(N(e))return g;const t=e.state;return e.total_in=e.total_out=t.total=0,e.msg="",t.wrap&&(e.adler=1&t.wrap),t.mode=E,t.last=0,t.havedict=0,t.flags=-1,t.dmax=32768,t.head=null,t.hold=0,t.bits=0,t.lencode=t.lendyn=new Int32Array(852),t.distcode=t.distdyn=new Int32Array(592),t.sane=1,t.back=-1,m},z=e=>{if(N(e))return g;const t=e.state;return t.wsize=0,t.whave=0,t.wnext=0,C(e)},F=(e,t)=>{let i;if(N(e))return g;const n=e.state;return t<0?(i=0,t=-t):(i=5+(t>>4),t<48&&(t&=15)),t&&(t<8||t>15)?g:(null!==n.window&&n.wbits!==t&&(n.window=null),n.wrap=i,n.wbits=t,z(e))},L=(e,t)=>{if(!e)return g;const i=new B;e.state=i,i.strm=e,i.window=null,i.mode=E;const n=F(e,t);return n!==m&&(e.state=null),n};let M,H,j=!0;const K=e=>{if(j){M=new Int32Array(512),H=new Int32Array(32);let t=0;for(;t<144;)e.lens[t++]=8;for(;t<256;)e.lens[t++]=9;for(;t<280;)e.lens[t++]=7;for(;t<288;)e.lens[t++]=8;for(c(1,e.lens,0,288,M,0,e.work,{bits:9}),t=0;t<32;)e.lens[t++]=5;c(2,e.lens,0,32,H,0,e.work,{bits:5}),j=!1}e.lencode=M,e.lenbits=9,e.distcode=H,e.distbits=5},P=(e,t,i,n)=>{let a;const r=e.state;return null===r.window&&(r.wsize=1<<r.wbits,r.wnext=0,r.whave=0,r.window=new Uint8Array(r.wsize)),n>=r.wsize?(r.window.set(t.subarray(i-r.wsize,i),0),r.wnext=0,r.whave=r.wsize):(a=r.wsize-r.wnext,a>n&&(a=n),r.window.set(t.subarray(i-n,i-n+a),r.wnext),(n-=a)?(r.window.set(t.subarray(i-n,i),0),r.wnext=n,r.whave=r.wsize):(r.wnext+=a,r.wnext===r.wsize&&(r.wnext=0),r.whave<r.wsize&&(r.whave+=a))),0};var Y={inflateReset:z,inflateReset2:F,inflateResetKeep:C,inflateInit:e=>L(e,15),inflateInit2:L,inflate:(e,i)=>{let a,o,s,l,d,f,h,B,C,z,F,L,M,H,j,Y,G,X,W,q,J,Q,V=0;const $=new Uint8Array(4);let ee,te;const ie=new Uint8Array([16,17,18,0,8,7,9,6,10,5,11,4,12,3,13,2,14,1,15]);if(N(e)||!e.output||!e.input&&0!==e.avail_in)return g;a=e.state,a.mode===A&&(a.mode=Z),d=e.next_out,s=e.output,h=e.avail_out,l=e.next_in,o=e.input,f=e.avail_in,B=a.hold,C=a.bits,z=f,F=h,Q=m;e:for(;;)switch(a.mode){case E:if(0===a.wrap){a.mode=Z;break}for(;C<16;){if(0===f)break e;f--,B+=o[l++]<<C,C+=8}if(2&a.wrap&&35615===B){0===a.wbits&&(a.wbits=15),a.check=0,$[0]=255&B,$[1]=B>>>8&255,a.check=n(a.check,$,2,0),B=0,C=0,a.mode=16181;break}if(a.head&&(a.head.done=!1),!(1&a.wrap)||(((255&B)<<8)+(B>>8))%31){e.msg="incorrect header check",a.mode=D;break}if((15&B)!==y){e.msg="unknown compression method",a.mode=D;break}if(B>>>=4,C-=4,J=8+(15&B),0===a.wbits&&(a.wbits=J),J>15||J>a.wbits){e.msg="invalid window size",a.mode=D;break}a.dmax=1<<a.wbits,a.flags=0,e.adler=a.check=1,a.mode=512&B?16189:A,B=0,C=0;break;case 16181:for(;C<16;){if(0===f)break e;f--,B+=o[l++]<<C,C+=8}if(a.flags=B,(255&a.flags)!==y){e.msg="unknown compression method",a.mode=D;break}if(57344&a.flags){e.msg="unknown header flags set",a.mode=D;break}a.head&&(a.head.text=B>>8&1),512&a.flags&&4&a.wrap&&($[0]=255&B,$[1]=B>>>8&255,a.check=n(a.check,$,2,0)),B=0,C=0,a.mode=16182;case 16182:for(;C<32;){if(0===f)break e;f--,B+=o[l++]<<C,C+=8}a.head&&(a.head.time=B),512&a.flags&&4&a.wrap&&($[0]=255&B,$[1]=B>>>8&255,$[2]=B>>>16&255,$[3]=B>>>24&255,a.check=n(a.check,$,4,0)),B=0,C=0,a.mode=16183;case 16183:for(;C<16;){if(0===f)break e;f--,B+=o[l++]<<C,C+=8}a.head&&(a.head.xflags=255&B,a.head.os=B>>8),512&a.flags&&4&a.wrap&&($[0]=255&B,$[1]=B>>>8&255,a.check=n(a.check,$,2,0)),B=0,C=0,a.mode=16184;case 16184:if(1024&a.flags){for(;C<16;){if(0===f)break e;f--,B+=o[l++]<<C,C+=8}a.length=B,a.head&&(a.head.extra_len=B),512&a.flags&&4&a.wrap&&($[0]=255&B,$[1]=B>>>8&255,a.check=n(a.check,$,2,0)),B=0,C=0}else a.head&&(a.head.extra=null);a.mode=16185;case 16185:if(1024&a.flags&&(L=a.length,L>f&&(L=f),L&&(a.head&&(J=a.head.extra_len-a.length,a.head.extra||(a.head.extra=new Uint8Array(a.head.extra_len)),a.head.extra.set(o.subarray(l,l+L),J)),512&a.flags&&4&a.wrap&&(a.check=n(a.check,o,L,l)),f-=L,l+=L,a.length-=L),a.length))break e;a.length=0,a.mode=16186;case 16186:if(2048&a.flags){if(0===f)break e;L=0;do{J=o[l+L++],a.head&&J&&a.length<65536&&(a.head.name+=String.fromCharCode(J))}while(J&&L<f);if(512&a.flags&&4&a.wrap&&(a.check=n(a.check,o,L,l)),f-=L,l+=L,J)break e}else a.head&&(a.head.name=null);a.length=0,a.mode=16187;case 16187:if(4096&a.flags){if(0===f)break e;L=0;do{J=o[l+L++],a.head&&J&&a.length<65536&&(a.head.comment+=String.fromCharCode(J))}while(J&&L<f);if(512&a.flags&&4&a.wrap&&(a.check=n(a.check,o,L,l)),f-=L,l+=L,J)break e}else a.head&&(a.head.comment=null);a.mode=16188;case 16188:if(512&a.flags){for(;C<16;){if(0===f)break e;f--,B+=o[l++]<<C,C+=8}if(4&a.wrap&&B!==(65535&a.check)){e.msg="header crc mismatch",a.mode=D;break}B=0,C=0}a.head&&(a.head.hcrc=a.flags>>9&1,a.head.done=!0),e.adler=a.check=0,a.mode=A;break;case 16189:for(;C<32;){if(0===f)break e;f--,B+=o[l++]<<C,C+=8}e.adler=a.check=I(B),B=0,C=0,a.mode=R;case R:if(0===a.havedict)return e.next_out=d,e.avail_out=h,e.next_in=l,e.avail_in=f,a.hold=B,a.bits=C,_;e.adler=a.check=1,a.mode=A;case A:if(i===w||i===b)break e;case Z:if(a.last){B>>>=7&C,C-=7&C,a.mode=U;break}for(;C<3;){if(0===f)break e;f--,B+=o[l++]<<C,C+=8}switch(a.last=1&B,B>>>=1,C-=1,3&B){case 0:a.mode=16193;break;case 1:if(K(a),a.mode=T,i===b){B>>>=2,C-=2;break e}break;case 2:a.mode=16196;break;case 3:e.msg="invalid block type",a.mode=D}B>>>=2,C-=2;break;case 16193:for(B>>>=7&C,C-=7&C;C<32;){if(0===f)break e;f--,B+=o[l++]<<C,C+=8}if((65535&B)!=(B>>>16^65535)){e.msg="invalid stored block lengths",a.mode=D;break}if(a.length=65535&B,B=0,C=0,a.mode=S,i===b)break e;case S:a.mode=16195;case 16195:if(L=a.length,L){if(L>f&&(L=f),L>h&&(L=h),0===L)break e;s.set(o.subarray(l,l+L),d),f-=L,l+=L,h-=L,d+=L,a.length-=L;break}a.mode=A;break;case 16196:for(;C<14;){if(0===f)break e;f--,B+=o[l++]<<C,C+=8}if(a.nlen=257+(31&B),B>>>=5,C-=5,a.ndist=1+(31&B),B>>>=5,C-=5,a.ncode=4+(15&B),B>>>=4,C-=4,a.nlen>286||a.ndist>30){e.msg="too many length or distance symbols",a.mode=D;break}a.have=0,a.mode=16197;case 16197:for(;a.have<a.ncode;){for(;C<3;){if(0===f)break e;f--,B+=o[l++]<<C,C+=8}a.lens[ie[a.have++]]=7&B,B>>>=3,C-=3}for(;a.have<19;)a.lens[ie[a.have++]]=0;if(a.lencode=a.lendyn,a.lenbits=7,ee={bits:a.lenbits},Q=c(0,a.lens,0,19,a.lencode,0,a.work,ee),a.lenbits=ee.bits,Q){e.msg="invalid code lengths set",a.mode=D;break}a.have=0,a.mode=16198;case 16198:for(;a.have<a.nlen+a.ndist;){for(;V=a.lencode[B&(1<<a.lenbits)-1],j=V>>>24,Y=V>>>16&255,G=65535&V,!(j<=C);){if(0===f)break e;f--,B+=o[l++]<<C,C+=8}if(G<16)B>>>=j,C-=j,a.lens[a.have++]=G;else{if(16===G){for(te=j+2;C<te;){if(0===f)break e;f--,B+=o[l++]<<C,C+=8}if(B>>>=j,C-=j,0===a.have){e.msg="invalid bit length repeat",a.mode=D;break}J=a.lens[a.have-1],L=3+(3&B),B>>>=2,C-=2}else if(17===G){for(te=j+3;C<te;){if(0===f)break e;f--,B+=o[l++]<<C,C+=8}B>>>=j,C-=j,J=0,L=3+(7&B),B>>>=3,C-=3}else{for(te=j+7;C<te;){if(0===f)break e;f--,B+=o[l++]<<C,C+=8}B>>>=j,C-=j,J=0,L=11+(127&B),B>>>=7,C-=7}if(a.have+L>a.nlen+a.ndist){e.msg="invalid bit length repeat",a.mode=D;break}for(;L--;)a.lens[a.have++]=J}}if(a.mode===D)break;if(0===a.lens[256]){e.msg="invalid code -- missing end-of-block",a.mode=D;break}if(a.lenbits=9,ee={bits:a.lenbits},Q=c(1,a.lens,0,a.nlen,a.lencode,0,a.work,ee),a.lenbits=ee.bits,Q){e.msg="invalid literal/lengths set",a.mode=D;break}if(a.distbits=6,a.distcode=a.distdyn,ee={bits:a.distbits},Q=c(2,a.lens,a.nlen,a.ndist,a.distcode,0,a.work,ee),a.distbits=ee.bits,Q){e.msg="invalid distances set",a.mode=D;break}if(a.mode=T,i===b)break e;case T:a.mode=O;case O:if(f>=6&&h>=258){e.next_out=d,e.avail_out=h,e.next_in=l,e.avail_in=f,a.hold=B,a.bits=C,r(e,F),d=e.next_out,s=e.output,h=e.avail_out,l=e.next_in,o=e.input,f=e.avail_in,B=a.hold,C=a.bits,a.mode===A&&(a.back=-1);break}for(a.back=0;V=a.lencode[B&(1<<a.lenbits)-1],j=V>>>24,Y=V>>>16&255,G=65535&V,!(j<=C);){if(0===f)break e;f--,B+=o[l++]<<C,C+=8}if(Y&&0==(240&Y)){for(X=j,W=Y,q=G;V=a.lencode[q+((B&(1<<X+W)-1)>>X)],j=V>>>24,Y=V>>>16&255,G=65535&V,!(X+j<=C);){if(0===f)break e;f--,B+=o[l++]<<C,C+=8}B>>>=X,C-=X,a.back+=X}if(B>>>=j,C-=j,a.back+=j,a.length=G,0===Y){a.mode=16205;break}if(32&Y){a.back=-1,a.mode=A;break}if(64&Y){e.msg="invalid literal/length code",a.mode=D;break}a.extra=15&Y,a.mode=16201;case 16201:if(a.extra){for(te=a.extra;C<te;){if(0===f)break e;f--,B+=o[l++]<<C,C+=8}a.length+=B&(1<<a.extra)-1,B>>>=a.extra,C-=a.extra,a.back+=a.extra}a.was=a.length,a.mode=16202;case 16202:for(;V=a.distcode[B&(1<<a.distbits)-1],j=V>>>24,Y=V>>>16&255,G=65535&V,!(j<=C);){if(0===f)break e;f--,B+=o[l++]<<C,C+=8}if(0==(240&Y)){for(X=j,W=Y,q=G;V=a.distcode[q+((B&(1<<X+W)-1)>>X)],j=V>>>24,Y=V>>>16&255,G=65535&V,!(X+j<=C);){if(0===f)break e;f--,B+=o[l++]<<C,C+=8}B>>>=X,C-=X,a.back+=X}if(B>>>=j,C-=j,a.back+=j,64&Y){e.msg="invalid distance code",a.mode=D;break}a.offset=G,a.extra=15&Y,a.mode=16203;case 16203:if(a.extra){for(te=a.extra;C<te;){if(0===f)break e;f--,B+=o[l++]<<C,C+=8}a.offset+=B&(1<<a.extra)-1,B>>>=a.extra,C-=a.extra,a.back+=a.extra}if(a.offset>a.dmax){e.msg="invalid distance too far back",a.mode=D;break}a.mode=16204;case 16204:if(0===h)break e;if(L=F-h,a.offset>L){if(L=a.offset-L,L>a.whave&&a.sane){e.msg="invalid distance too far back",a.mode=D;break}L>a.wnext?(L-=a.wnext,M=a.wsize-L):M=a.wnext-L,L>a.length&&(L=a.length),H=a.window}else H=s,M=d-a.offset,L=a.length;L>h&&(L=h),h-=L,a.length-=L;do{s[d++]=H[M++]}while(--L);0===a.length&&(a.mode=O);break;case 16205:if(0===h)break e;s[d++]=a.length,h--,a.mode=O;break;case U:if(a.wrap){for(;C<32;){if(0===f)break e;f--,B|=o[l++]<<C,C+=8}if(F-=h,e.total_out+=F,a.total+=F,4&a.wrap&&F&&(e.adler=a.check=a.flags?n(a.check,s,F,d-F):t(a.check,s,F,d-F)),F=h,4&a.wrap&&(a.flags?B:I(B))!==a.check){e.msg="incorrect data check",a.mode=D;break}B=0,C=0}a.mode=16207;case 16207:if(a.wrap&&a.flags){for(;C<32;){if(0===f)break e;f--,B+=o[l++]<<C,C+=8}if(4&a.wrap&&B!==(4294967295&a.total)){e.msg="incorrect length check",a.mode=D;break}B=0,C=0}a.mode=16208;case 16208:Q=k;break e;case D:Q=p;break e;case 16210:return v;default:return g}return e.next_out=d,e.avail_out=h,e.next_in=l,e.avail_in=f,a.hold=B,a.bits=C,(a.wsize||F!==e.avail_out&&a.mode<D&&(a.mode<U||i!==u))&&P(e,e.output,e.next_out,F-e.avail_out),z-=e.avail_in,F-=e.avail_out,e.total_in+=z,e.total_out+=F,a.total+=F,4&a.wrap&&F&&(e.adler=a.check=a.flags?n(a.check,s,F,e.next_out-F):t(a.check,s,F,e.next_out-F)),e.data_type=a.bits+(a.last?64:0)+(a.mode===A?128:0)+(a.mode===T||a.mode===S?256:0),(0===z&&0===F||i===u)&&Q===m&&(Q=x),Q},inflateEnd:e=>{if(N(e))return g;let t=e.state;return t.window&&(t.window=null),e.state=null,m},inflateGetHeader:(e,t)=>{if(N(e))return g;const i=e.state;return 0==(2&i.wrap)?g:(i.head=t,t.done=!1,m)},inflateSetDictionary:(e,i)=>{const n=i.length;let a,r,o;return N(e)?g:(a=e.state,0!==a.wrap&&a.mode!==R?g:a.mode===R&&(r=1,r=t(r,i,n,0),r!==a.check)?p:(o=P(e,i,n,n),o?(a.mode=16210,v):(a.havedict=1,m)))},inflateInfo:"pako inflate (from Nodeca project)"};const G=(e,t)=>Object.prototype.hasOwnProperty.call(e,t);var X=function(e){const t=Array.prototype.slice.call(arguments,1);for(;t.length;){const i=t.shift();if(i){if("object"!=typeof i)throw new TypeError(i+"must be non-object");for(const t in i)G(i,t)&&(e[t]=i[t])}}return e},W=e=>{let t=0;for(let i=0,n=e.length;i<n;i++)t+=e[i].length;const i=new Uint8Array(t);for(let t=0,n=0,a=e.length;t<a;t++){let a=e[t];i.set(a,n),n+=a.length}return i};let q=!0;try{String.fromCharCode.apply(null,new Uint8Array(1))}catch(e){q=!1}const J=new Uint8Array(256);for(let e=0;e<256;e++)J[e]=e>=252?6:e>=248?5:e>=240?4:e>=224?3:e>=192?2:1;J[254]=J[254]=1;var Q=e=>{if("function"==typeof TextEncoder&&TextEncoder.prototype.encode)return(new TextEncoder).encode(e);let t,i,n,a,r,o=e.length,s=0;for(a=0;a<o;a++)i=e.charCodeAt(a),55296==(64512&i)&&a+1<o&&(n=e.charCodeAt(a+1),56320==(64512&n)&&(i=65536+(i-55296<<10)+(n-56320),a++)),s+=i<128?1:i<2048?2:i<65536?3:4;for(t=new Uint8Array(s),r=0,a=0;r<s;a++)i=e.charCodeAt(a),55296==(64512&i)&&a+1<o&&(n=e.charCodeAt(a+1),56320==(64512&n)&&(i=65536+(i-55296<<10)+(n-56320),a++)),i<128?t[r++]=i:i<2048?(t[r++]=192|i>>>6,t[r++]=128|63&i):i<65536?(t[r++]=224|i>>>12,t[r++]=128|i>>>6&63,t[r++]=128|63&i):(t[r++]=240|i>>>18,t[r++]=128|i>>>12&63,t[r++]=128|i>>>6&63,t[r++]=128|63&i);return t},V=(e,t)=>{const i=t||e.length;if("function"==typeof TextDecoder&&TextDecoder.prototype.decode)return(new TextDecoder).decode(e.subarray(0,t));let n,a;const r=new Array(2*i);for(a=0,n=0;n<i;){let t=e[n++];if(t<128){r[a++]=t;continue}let o=J[t];if(o>4)r[a++]=65533,n+=o-1;else{for(t&=2===o?31:3===o?15:7;o>1&&n<i;)t=t<<6|63&e[n++],o--;o>1?r[a++]=65533:t<65536?r[a++]=t:(t-=65536,r[a++]=55296|t>>10&1023,r[a++]=56320|1023&t)}}return((e,t)=>{if(t<65534&&e.subarray&&q)return String.fromCharCode.apply(null,e.length===t?e:e.subarray(0,t));let i="";for(let n=0;n<t;n++)i+=String.fromCharCode(e[n]);return i})(r,a)},$=(e,t)=>{(t=t||e.length)>e.length&&(t=e.length);let i=t-1;for(;i>=0&&128==(192&e[i]);)i--;return i<0||0===i?t:i+J[e[i]]>t?i:t},ee={2:"need dictionary",1:"stream end",0:"","-1":"file error","-2":"stream error","-3":"data error","-4":"insufficient memory","-5":"buffer error","-6":"incompatible version"};var te=function(){this.input=null,this.next_in=0,this.avail_in=0,this.total_in=0,this.output=null,this.next_out=0,this.avail_out=0,this.total_out=0,this.msg="",this.state=null,this.data_type=2,this.adler=0};var ie=function(){this.text=0,this.time=0,this.xflags=0,this.os=0,this.extra=null,this.extra_len=0,this.name="",this.comment="",this.hcrc=0,this.done=!1};const ne=Object.prototype.toString,{Z_NO_FLUSH:ae,Z_FINISH:re,Z_OK:oe,Z_STREAM_END:se,Z_NEED_DICT:le,Z_STREAM_ERROR:de,Z_DATA_ERROR:fe,Z_MEM_ERROR:ce}=h;function he(e){this.options=X({chunkSize:65536,windowBits:15,to:""},e||{});const t=this.options;t.raw&&t.windowBits>=0&&t.windowBits<16&&(t.windowBits=-t.windowBits,0===t.windowBits&&(t.windowBits=-15)),!(t.windowBits>=0&&t.windowBits<16)||e&&e.windowBits||(t.windowBits+=32),t.windowBits>15&&t.windowBits<48&&0==(15&t.windowBits)&&(t.windowBits|=15),this.err=0,this.msg="",this.ended=!1,this.chunks=[],this.strm=new te,this.strm.avail_out=0;let i=Y.inflateInit2(this.strm,t.windowBits);if(i!==oe)throw new Error(ee[i]);if(this.header=new ie,Y.inflateGetHeader(this.strm,this.header),t.dictionary&&("string"==typeof t.dictionary?t.dictionary=Q(t.dictionary):"[object ArrayBuffer]"===ne.call(t.dictionary)&&(t.dictionary=new Uint8Array(t.dictionary)),t.raw&&(i=Y.inflateSetDictionary(this.strm,t.dictionary),i!==oe)))throw new Error(ee[i])}function ue(e,t){const i=new he(t);if(i.push(e),i.err)throw i.msg||ee[i.err];return i.result}he.prototype.push=function(e,t){const i=this.strm,n=this.options.chunkSize,a=this.options.dictionary;let r,o,s;if(this.ended)return!1;for(o=t===~~t?t:!0===t?re:ae,"[object ArrayBuffer]"===ne.call(e)?i.input=new Uint8Array(e):i.input=e,i.next_in=0,i.avail_in=i.input.length;;){for(0===i.avail_out&&(i.output=new Uint8Array(n),i.next_out=0,i.avail_out=n),r=Y.inflate(i,o),r===le&&a&&(r=Y.inflateSetDictionary(i,a),r===oe?r=Y.inflate(i,o):r===fe&&(r=le));i.avail_in>0&&r===se&&i.state.wrap>0&&0!==e[i.next_in];)Y.inflateReset(i),r=Y.inflate(i,o);switch(r){case de:case fe:case le:case ce:return this.onEnd(r),this.ended=!0,!1}if(s=i.avail_out,i.next_out&&(0===i.avail_out||r===se))if("string"===this.options.to){let e=$(i.output,i.next_out),t=i.next_out-e,a=V(i.output,e);i.next_out=t,i.avail_out=n-t,t&&i.output.set(i.output.subarray(e,e+t),0),this.onData(a)}else this.onData(i.output.length===i.next_out?i.output:i.output.subarray(0,i.next_out));if(r!==oe||0!==s){if(r===se)return r=Y.inflateEnd(this.strm),this.onEnd(r),this.ended=!0,!0;if(0===i.avail_in)break}}return!0},he.prototype.onData=function(e){this.chunks.push(e)},he.prototype.onEnd=function(e){e===oe&&("string"===this.options.to?this.result=this.chunks.join(""):this.result=W(this.chunks)),this.chunks=[],this.err=e,this.msg=this.strm.msg};var we=he,be=ue,me=function(e,t){return(t=t||{}).raw=!0,ue(e,t)},ke=ue,_e=h,ge={Inflate:we,inflate:be,inflateRaw:me,ungzip:ke,constants:_e};e.Inflate=we,e.constants=_e,e.default=ge,e.inflate=be,e.inflateRaw=me,e.ungzip=ke,Object.defineProperty(e,"__esModule",{value:!0})}));
@@ -901,121 +894,173 @@ UPNG.encode.alphaMul = function(img, roundA) {
 
 </script>
 <script>
-var outBox = document.getElementById('out');
-var goBtn  = document.getElementById('go');
-var fileIn = document.getElementById('files');
-
-var photoViewer = document.getElementById('photoViewer');
-var fullImage = document.getElementById('fullImage');
-var closeViewer = document.getElementById('closeViewer');
-
-function showPhoto(imgSrc) {
-  fullImage.src = imgSrc;
-  photoViewer.hidden = false;
-  document.body.style.overflow = 'hidden';
+'use strict';
+const input=document.getElementById('files');
+const modeEl=document.getElementById('mode');
+const modeHelp=document.getElementById('modeHelp');
+const layerEl=document.getElementById('layers');
+const keyEl=document.getElementById('key');
+const go=document.getElementById('go');
+const progress=document.getElementById('progress');
+const results=document.getElementById('results');
+const resultCard=document.getElementById('resultCard');
+const viewer=document.getElementById('viewer');
+const viewerImage=document.getElementById('viewerImage');
+const resultUrls=[];
+modeEl.addEventListener('change',()=>{
+ const hints={auto:'APNG 图片提取最后一帧；普通图片按小番茄算法解混淆。如果 APNG 提取后仍然是乱图，请选“先提取 APNG，再小番茄”。',apng:'只处理含动画帧的 PNG。如果普通图片使用像素混淆，请选择“小番茄解混淆”。',tomato:'直接对所选图片的当前图像进行小番茄像素解混淆，不提取 APNG 帧。',both:'先从 APNG 取最后一帧，再对该帧进行小番茄像素解混淆。'};
+ modeHelp.textContent=hints[modeEl.value];
+});
+function closePhoto(){viewer.hidden=true;viewerImage.removeAttribute('src');document.body.style.overflow='';}
+document.getElementById('closeViewer').addEventListener('click',closePhoto);
+document.addEventListener('keydown',e=>{if(e.key==='Escape')closePhoto();});
+function showPhoto(url){viewerImage.src=url;viewer.hidden=false;document.body.style.overflow='hidden';}
+function pauseForPaint(){return new Promise(resolve=>requestAnimationFrame(()=>setTimeout(resolve,0)));}
+function pngSignature(buf){if(buf.byteLength<8)return false;const a=new Uint8Array(buf,0,8);return a[0]===137&&a[1]===80&&a[2]===78&&a[3]===71&&a[4]===13&&a[5]===10&&a[6]===26&&a[7]===10;}
+// APNG acTL 必须位于首个 IDAT 之前；不用解压数据即可识别。
+function hasApng(buf){
+ if(!pngSignature(buf))return false;
+ const v=new DataView(buf);let p=8;
+ while(p+12<=buf.byteLength){
+   const len=v.getUint32(p,false);if(len>buf.byteLength-p-12)return false;
+   const t=String.fromCharCode(v.getUint8(p+4),v.getUint8(p+5),v.getUint8(p+6),v.getUint8(p+7));
+   if(t==='acTL')return true;if(t==='IDAT'||t==='IEND')return false;
+   p+=len+12;
+ }
+ return false;
 }
-function hidePhoto() {
-  photoViewer.hidden = true;
-  fullImage.removeAttribute('src');
-  document.body.style.overflow = '';
+function fromRawFrame(bytes,w,h){const c=document.createElement('canvas');c.width=w;c.height=h;const cx=c.getContext('2d',{willReadFrequently:true});const id=cx.createImageData(w,h);id.data.set(bytes);cx.putImageData(id,0,0);return c;}
+function extractApngLastFrame(buf){
+ const decoded=UPNG.decode(buf);const arr=UPNG.toRGBA8(decoded);
+ if(!arr||arr.length<2)throw new Error('未检测到至少 2 帧 APNG 动图');
+ if(decoded.width*decoded.height>8000000)throw new Error('图片超过 800 万像素，手机可能内存不足');
+ return {canvas:fromRawFrame(new Uint8Array(arr[arr.length-1]),decoded.width,decoded.height),frames:arr.length};
 }
-closeViewer.onclick = hidePhoto;
-document.addEventListener('keydown', function(e) { if (e.key === 'Escape') hidePhoto(); });
-
-function addItem(name, stText, stClass, imgEl, dlUrl, blob) {
-  var d = document.createElement('div'); d.className = 'item';
-  if (imgEl) d.appendChild(imgEl);
-  var info = document.createElement('div'); info.className = 'info';
-  var nm = document.createElement('div'); nm.className = 'nm'; nm.textContent = name;
-  var st = document.createElement('div'); st.className = 'st ' + stClass; st.textContent = stText;
-  info.appendChild(nm); info.appendChild(st);
-  if (dlUrl && imgEl) {
-    var cleanName = name.replace(/\.[^.]+$/, '') + '.png';
-    var actions = document.createElement('div'); actions.className = 'actions';
-
-    // 使用真实的 <img> 元素展示 PNG，iOS Safari 可长按选择「存储到照片」。
-    var photoBtn = document.createElement('button'); photoBtn.type = 'button';
-    photoBtn.className = 'photo'; photoBtn.textContent = '存到相册';
-    photoBtn.onclick = function() { showPhoto(imgEl.src); };
-    actions.appendChild(photoBtn);
-
-    // 系统分享是可选项；因部分 iOS 版本不显示「存储图像」，始终提供长按方案。
-    if (typeof navigator.share === 'function' && typeof File === 'function' && blob) {
-      var shareBtn = document.createElement('button'); shareBtn.type = 'button';
-      shareBtn.className = 'share'; shareBtn.textContent = '系统分享';
-      shareBtn.onclick = function () {
-        try {
-          var imageFile = new File([blob], cleanName, {type:'image/png'});
-          if (typeof navigator.canShare === 'function' && !navigator.canShare({files:[imageFile]})) {
-            showPhoto(imgEl.src); return;
-          }
-          navigator.share({files:[imageFile]}).catch(function(err) {
-            if (err && err.name !== 'AbortError') showPhoto(imgEl.src);
-          });
-        } catch(e) { showPhoto(imgEl.src); }
-      };
-      actions.appendChild(shareBtn);
-    }
-
-    var a = document.createElement('a'); a.className = 'dl'; a.href = dlUrl;
-    a.download = cleanName; a.textContent = '下载到文件';
-    actions.appendChild(a);
-    info.appendChild(actions);
-    var hint = document.createElement('div'); hint.className = 'photo-hint';
-    hint.textContent = '点击「存到相册」后，长按大图并选择「存储到照片」。';
-    info.appendChild(hint);
+function loadOriginalCanvas(file){
+ return new Promise((resolve,reject)=>{
+  const u=URL.createObjectURL(file);const image=new Image();
+  image.onload=()=>{
+    URL.revokeObjectURL(u);
+    try{const w=image.naturalWidth,h=image.naturalHeight;
+      if(!w||!h)throw new Error('无法获取图片宽高');
+      if(w*h>8000000)throw new Error('图片超过 800 万像素，为避免手机崩溃请使用较小的原图');
+      const canvas=document.createElement('canvas');canvas.width=w;canvas.height=h;
+      canvas.getContext('2d',{willReadFrequently:true}).drawImage(image,0,0);
+      resolve(canvas);
+    }catch(err){reject(err);}
+  };
+  image.onerror=()=>{URL.revokeObjectURL(u);reject(new Error('Safari 无法读取该图片格式'));};
+  image.src=u;
+ });
+}
+// Gilbert 广义 Hilbert 曲线：每个像素位置访问且只访问一次。
+// 算法与 iris10086/pic-scramble 的 gilbert2d / generate2d 同构，
+// 为减少 iPhone 内存占用，这里直接记录一维 Uint32Array 索引。
+function gilbertIndex(width,height){
+ const n=width*height,indices=new Uint32Array(n);let index=0;
+ function gen(x,y,ax,ay,bx,by){
+  const w=Math.abs(ax+ay),h=Math.abs(bx+by);
+  const dax=Math.sign(ax),day=Math.sign(ay),dbx=Math.sign(bx),dby=Math.sign(by);
+  if(h===1){for(let i=0;i<w;i++){indices[index++]=x+y*width;x+=dax;y+=day;}return;}
+  if(w===1){for(let i=0;i<h;i++){indices[index++]=x+y*width;x+=dbx;y+=dby;}return;}
+  let ax2=Math.floor(ax/2),ay2=Math.floor(ay/2),bx2=Math.floor(bx/2),by2=Math.floor(by/2);
+  const w2=Math.abs(ax2+ay2),h2=Math.abs(bx2+by2);
+  if(2*w>3*h){
+   if(w2%2&&w>2){ax2+=dax;ay2+=day;}
+   gen(x,y,ax2,ay2,bx,by);
+   gen(x+ax2,y+ay2,ax-ax2,ay-ay2,bx,by);
+  }else{
+   if(h2%2&&h>2){bx2+=dbx;by2+=dby;}
+   gen(x,y,bx2,by2,ax2,ay2);
+   gen(x+bx2,y+by2,ax,ay,bx-bx2,by-by2);
+   gen(x+(ax-dax)+(bx2-dbx),y+(ay-day)+(by2-dby),-bx2,-by2,-(ax-ax2),-(ay-ay2));
   }
-  d.appendChild(info); outBox.appendChild(d);
+ }
+ if(width>=height)gen(0,0,width,0,0,height);else gen(0,0,0,height,width,0);
+ if(index!==n)throw new Error('像素路径生成失败');return indices;
 }
-
-function frameToCanvas(u8, w, h) {
-  var c = document.createElement('canvas'); c.width = w; c.height = h;
-  var ctx = c.getContext('2d');
-  var idata = ctx.createImageData(w, h);
-  idata.data.set(u8);                 // RGBA 逐字节拷入
-  ctx.putImageData(idata, 0, 0);
-  return c;
+function tomatoDecrypt(canvas,times,key){
+ const width=canvas.width,height=canvas.height,n=width*height;
+ if(n<2)throw new Error('图片尺寸太小');
+ if(n>8000000)throw new Error('图片超过 800 万像素');
+ const ctx=canvas.getContext('2d',{willReadFrequently:true});
+ let current=ctx.getImageData(0,0,width,height);
+ const path=gilbertIndex(width,height);
+ // 小番茄：原像素曲线第 i 点从混淆图的第 (i+offset) 点取回。
+ const offset=Math.round((Math.sqrt(5)-1)/2*n*key)%n;
+ for(let layer=0;layer<times;layer++){
+  const next=ctx.createImageData(width,height);
+  const src=new Uint32Array(current.data.buffer,current.data.byteOffset,n);
+  const dst=new Uint32Array(next.data.buffer,next.data.byteOffset,n);
+  for(let i=0;i<n;i++)dst[path[i]]=src[path[(i+offset)%n]];
+  current=next;
+ }
+ ctx.putImageData(current,0,0);return canvas;
 }
-
-function processOne(file) {
-  return new Promise(function (resolve) {
-    var fr = new FileReader();
-    fr.onload = function () {
-      var name = file.name;
-      try {
-        var img = UPNG.decode(fr.result);
-        var frames = UPNG.toRGBA8(img);
-        if (!frames || frames.length <= 1) {
-          addItem(name, '非伪装图(' + (frames ? frames.length : 0) + ' 帧)，跳过', 'skip', null, null);
-          return resolve();
-        }
-        var last = new Uint8Array(frames[frames.length - 1]);   // 最后一帧 = 真图
-        var cv = frameToCanvas(last, img.width, img.height);
-        var th = document.createElement('img'); th.src = cv.toDataURL('image/png');
-        cv.toBlob(function (blob) {
-          if (!blob) { addItem(name, '生成失败', 'err', th, null); return resolve(); }
-          addItem(name, '已还原（取第 ' + frames.length + ' 帧，' + img.width + '×' + img.height + '）',
-                  'ok', th, URL.createObjectURL(blob), blob);
-          resolve();
-        }, 'image/png');
-      } catch (e) {
-        addItem(name, '读取失败：' + (e && e.message ? e.message : e), 'err', null, null);
-        resolve();
-      }
-    };
-    fr.onerror = function () { addItem(file.name, '文件读取失败', 'err', null, null); resolve(); };
-    fr.readAsArrayBuffer(file);
-  });
+function canvasToBlob(canvas){return new Promise((resolve,reject)=>canvas.toBlob(b=>b?resolve(b):reject(new Error('PNG 输出失败')),'image/png'));}
+function outputItem(file,blob,method,dim){
+ const url=URL.createObjectURL(blob);resultUrls.push(url);
+ const row=document.createElement('div');row.className='result';
+ const head=document.createElement('div');head.className='result-head';
+ const pic=document.createElement('img');pic.className='result-thumb';pic.src=url;pic.alt='还原结果预览';
+ const info=document.createElement('div');info.className='result-info';
+ const filename=document.createElement('div');filename.className='filename';filename.textContent=file.name;
+ const status=document.createElement('div');status.className='status';status.textContent=method+' · '+dim+' · 结果请自行确认';
+ info.append(filename,status);head.append(pic,info);row.append(head);
+ const actions=document.createElement('div');actions.className='actions';
+ const photo=document.createElement('button');photo.type='button';photo.className='photo';photo.textContent='存到相册';photo.onclick=()=>showPhoto(url);actions.append(photo);
+ const outName=file.name.replace(/\.[^.]+$/,'')+'_还原.png';
+ if(typeof navigator.share==='function'&&typeof File==='function'){
+  const share=document.createElement('button');share.type='button';share.className='share';share.textContent='系统分享';share.onclick=()=>{
+   try{const f=new File([blob],outName,{type:'image/png'});
+    if(typeof navigator.canShare==='function'&&!navigator.canShare({files:[f]})){showPhoto(url);return;}
+    navigator.share({files:[f]}).catch(e=>{if(e.name!=='AbortError')showPhoto(url);});
+   }catch(e){showPhoto(url);}
+  };actions.append(share);
+ }
+ const a=document.createElement('a');a.className='dl';a.href=url;a.download=outName;a.textContent='下载 PNG';actions.append(a);
+ row.append(actions);results.append(row);
 }
-
-goBtn.onclick = async function () {
-  var fs = fileIn.files;
-  if (!fs || !fs.length) { alert('请先选择图片'); return; }
-  goBtn.disabled = true;
-  outBox.style.display = ''; outBox.innerHTML = '';
-  for (var i = 0; i < fs.length; i++) { await processOne(fs[i]); }
-  goBtn.disabled = false;
-};
+function errorItem(file,message){
+ const row=document.createElement('div');row.className='result';
+ const name=document.createElement('div');name.className='filename';name.textContent=file.name;
+ const err=document.createElement('div');err.className='status error';err.textContent='未处理：'+message;
+ row.append(name,err);results.append(row);
+}
+async function processOne(file,mode,layers,key){
+ const buf=await file.arrayBuffer();const apng=hasApng(buf);
+ let canvas,desc;
+ if(mode==='apng'||mode==='both'||(mode==='auto'&&apng)){
+   if(!apng)throw new Error('该图片不是 APNG 动图，请改用“小番茄解混淆”');
+   const extracted=extractApngLastFrame(buf);
+   canvas=extracted.canvas;desc='APNG 取第 '+extracted.frames+' 帧';
+ }else{
+   canvas=await loadOriginalCanvas(file);
+   desc='原图';
+ }
+ const useTomato=mode==='tomato'||mode==='both'||(mode==='auto'&&!apng);
+ if(useTomato){canvas=tomatoDecrypt(canvas,layers,key);desc+=(desc==='原图'?'小番茄解混淆':' + 小番茄解混淆')+' ×'+layers;}
+ const width=canvas.width,height=canvas.height;
+ const blob=await canvasToBlob(canvas);outputItem(file,blob,desc,width+'×'+height);
+}
+go.addEventListener('click',async()=>{
+ const files=Array.from(input.files||[]);
+ if(!files.length){alert('请先选择图片');return;}
+ const key=Number(keyEl.value);if(!Number.isFinite(key)||key<=0||key>=1.618){alert('密钥应大于 0 且小于 1.618，普通图片保持 1 即可');return;}
+ const layers=Number(layerEl.value),mode=modeEl.value;
+ if(!Number.isInteger(layers)||layers<1||layers>5)return;
+ go.disabled=true;go.textContent='正在处理…';
+ for(const url of resultUrls)URL.revokeObjectURL(url);resultUrls.length=0;
+ results.replaceChildren();resultCard.hidden=false;
+ try{
+  for(let i=0;i<files.length;i++){
+   progress.textContent='正在处理第 '+(i+1)+' / '+files.length+' 张：'+files[i].name;
+   await pauseForPaint();
+   try{await processOne(files[i],mode,layers,key);}catch(e){errorItem(files[i],e&&e.message?e.message:String(e));}
+  }
+  progress.textContent='处理结束（'+files.length+' 张），请查看预览确认结果。';
+ }finally{go.disabled=false;go.textContent='开始还原';}
+});
 </script>
 </body>
 </html>
