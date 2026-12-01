@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="color-scheme" content="light">
-<title>图片还原工具 · APNG & 小番茄</title>
+<title>图片还原工具 V3.2 · 候选对比</title>
 <style>
 :root{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif;color:#202735;background:#f4f6fa;-webkit-text-size-adjust:100%;}
 *{box-sizing:border-box}body{margin:0;padding:22px 15px 38px;min-height:100vh}main{max-width:720px;margin:0 auto}
@@ -32,32 +32,36 @@ button{font-family:inherit;cursor:pointer}button.primary{width:100%;min-height:5
 </head>
 <body>
 <main>
-<span class="kicker">图片处理 · 纯本地</span>
+<span class="kicker">图片处理 · 纯本地 · V3.2（双向对比版）</span>
 <h1>图片还原工具</h1>
-<p class="lead">支持 APNG 隐藏帧提取、小番茄像素解混淆，也能组合处理。所有图片仅在本机浏览器中运算，不上传服务器。</p>
+<p class="lead">支持 APNG 隐藏帧提取、小番茄解混淆及反向处理。新版默认同时预览多个候选结果，不再把所有静态图片直接当成混淆图。图片只在本机浏览器处理，不上传服务器。</p>
 <div class="card">
   <div class="section-title">① 选择图片</div>
   <input type="file" id="files" accept="image/*,.png,.jpg,.jpeg,.webp,.bmp,.gif" multiple>
   <div class="field">
     <label for="mode">② 处理方式</label>
     <select id="mode">
-      <option value="auto">自动判断（推荐）</option>
-      <option value="apng">仅提取 APNG 隐藏帧</option>
-      <option value="tomato">小番茄解混淆（原图）</option>
-      <option value="both">先提取 APNG，再小番茄解混淆</option>
+      <option value="compare">双向候选对比（推荐）</option>
+      <option value="apng">仅提取 APNG 最后一帧</option>
+      <option value="tomato">标准小番茄解混淆（逆映射）</option>
+      <option value="reverse">反向像素重排（正映射）</option>
+      <option value="both">APNG 提取 + 标准解混淆</option>
+      <option value="both_reverse">APNG 提取 + 反向重排</option>
+      <option value="raw">不进行混淆处理（转 PNG）</option>
     </select>
-    <p class="helper" id="modeHelp">APNG 图片提取最后一帧；普通图片按小番茄算法解混淆。如果 APNG 提取后仍然是乱图，请选“先提取 APNG，再小番茄”。</p>
+    <p class="helper" id="modeHelp">同时生成原始画面 / APNG 最后一帧、标准解混淆、反向重排三个候选结果。请对照预览判断哪个正确；候选结果不表示已成功还原。</p>
   </div>
   <div class="row-fields field">
-    <div><label for="layers">小番茄解混淆次数</label><select id="layers"><option value="1">1 次（默认）</option><option value="2">2 次</option><option value="3">3 次</option><option value="4">4 次</option><option value="5">5 次</option></select></div>
+    <div><label for="layers">像素重排次数</label><select id="layers"><option value="1">1 次（默认）</option><option value="2">2 次</option><option value="3">3 次</option><option value="4">4 次</option><option value="5">5 次</option></select></div>
     <div><label for="key">偏移密钥（默认 1）</label><input type="number" id="key" min="0.001" max="1.617" step="0.001" value="1"></div>
   </div>
-  <p class="helper">只有图片使用相同算法、尺寸和参数时，才能正确还原。密钥不是必需的：通常保持 1 即可。</p>
-  <button class="primary" id="go" type="button">开始还原</button>
+  <p class="helper">建议先使用 1 次、偏移系数 1。原图已经正常时，额外重排只会变乱；部分图片使用其他算法或曾经被裁剪、缩放，不一定能还原。</p>
+  <button class="primary" id="go" type="button">开始生成候选图</button>
   <div id="progress" aria-live="polite"></div>
 </div>
+<div class="banner">🔎 <strong>为什么加入双向对比？</strong>混淆与解混淆都是像素重排，不同的来源和操作顺序可能让单向处理更加混乱。默认显示基准图、标准解混淆、反向重排三种结果；没有一张有效时，请使用原始文件并提供图片格式或示例，以便核实是否使用了其他算法。</div>
 <div class="banner">📱 <strong>保存到 iPhone 相册：</strong>点击处理结果下方的“存到相册”，长按大图后选择“存储到照片”。也支持系统分享和下载 PNG 文件。</div>
-<div class="card" id="resultCard" hidden><div class="section-title">处理结果</div><div id="results"></div></div>
+<div class="card" id="resultCard" hidden><div class="section-title">处理候选结果 · 请对比画面</div><div id="results"></div></div>
 <div class="foot">纯前端，不上传图片 · APNG 解码包含 UPNG.js / pako<br>小番茄算法参考 <a href="https://github.com/iris10086/pic-scramble" target="_blank" rel="noopener">iris10086/pic-scramble (MIT)</a></div>
 </main>
 <div class="viewer" id="viewer" hidden role="dialog" aria-modal="true" aria-label="保存图片到相册">
@@ -908,7 +912,7 @@ const viewer=document.getElementById('viewer');
 const viewerImage=document.getElementById('viewerImage');
 const resultUrls=[];
 modeEl.addEventListener('change',()=>{
- const hints={auto:'APNG 图片提取最后一帧；普通图片按小番茄算法解混淆。如果 APNG 提取后仍然是乱图，请选“先提取 APNG，再小番茄”。',apng:'只处理含动画帧的 PNG。如果普通图片使用像素混淆，请选择“小番茄解混淆”。',tomato:'直接对所选图片的当前图像进行小番茄像素解混淆，不提取 APNG 帧。',both:'先从 APNG 取最后一帧，再对该帧进行小番茄像素解混淆。'};
+ const hints={compare:'同时显示未处理基准图、标准解混淆与反向重排。对于 APNG，基准图是最后一帧。根据画面选择正确的结果。',apng:'只提取 APNG 最后一帧，避免额外打乱。',tomato:'使用开源小番茄标准的解混淆方向。',reverse:'用与标准解混淆相反的像素映射方向；仅在标准结果更乱时尝试。',both:'先取 APNG 最后一帧，再运行标准解混淆。',both_reverse:'先取 APNG 最后一帧，再做反向像素重排。',raw:'直接把当前显示画面转为 PNG，不重排像素。'};
  modeHelp.textContent=hints[modeEl.value];
 });
 function closePhoto(){viewer.hidden=true;viewerImage.removeAttribute('src');document.body.style.overflow='';}
@@ -917,6 +921,21 @@ document.addEventListener('keydown',e=>{if(e.key==='Escape')closePhoto();});
 function showPhoto(url){viewerImage.src=url;viewer.hidden=false;document.body.style.overflow='hidden';}
 function pauseForPaint(){return new Promise(resolve=>requestAnimationFrame(()=>setTimeout(resolve,0)));}
 function pngSignature(buf){if(buf.byteLength<8)return false;const a=new Uint8Array(buf,0,8);return a[0]===137&&a[1]===80&&a[2]===78&&a[3]===71&&a[4]===13&&a[5]===10&&a[6]===26&&a[7]===10;}
+// 根据文件头而非后缀识别格式，例如名字为 .png 的 JPEG。
+function detectImageType(buf){
+ const a=new Uint8Array(buf);const n=a.length;
+ if(pngSignature(buf))return 'image/png';
+ if(n>=3&&a[0]===0xff&&a[1]===0xd8&&a[2]===0xff)return 'image/jpeg';
+ if(n>=6&&a[0]===71&&a[1]===73&&a[2]===70&&a[3]===56&&[55,57].includes(a[4])&&a[5]===97)return 'image/gif';
+ if(n>=12&&a[0]===82&&a[1]===73&&a[2]===70&&a[3]===70&&a[8]===87&&a[9]===69&&a[10]===66&&a[11]===80)return 'image/webp';
+ if(n>=2&&a[0]===66&&a[1]===77)return 'image/bmp';
+ if(n>=12&&a[4]===102&&a[5]===116&&a[6]===121&&a[7]===112){
+  const brand=String.fromCharCode(a[8],a[9],a[10],a[11]);
+  if(brand==='avif'||brand==='avis')return 'image/avif';
+  if(['heic','heix','hevc','hevx','mif1','msf1'].includes(brand))return 'image/heic';
+ }
+ return null;
+}
 // APNG acTL 必须位于首个 IDAT 之前；不用解压数据即可识别。
 function hasApng(buf){
  if(!pngSignature(buf))return false;
@@ -936,9 +955,11 @@ function extractApngLastFrame(buf){
  if(decoded.width*decoded.height>8000000)throw new Error('图片超过 800 万像素，手机可能内存不足');
  return {canvas:fromRawFrame(new Uint8Array(arr[arr.length-1]),decoded.width,decoded.height),frames:arr.length};
 }
-function loadOriginalCanvas(file){
+function loadOriginalCanvas(file,buf,mime){
  return new Promise((resolve,reject)=>{
-  const u=URL.createObjectURL(file);const image=new Image();
+  // Safari 可能因文件扩展名误判 MIME，这里用真实文件头重建 Blob。
+  const safeBlob=new Blob([buf],{type:mime});
+  const u=URL.createObjectURL(safeBlob);const image=new Image();
   image.onload=()=>{
     URL.revokeObjectURL(u);
     try{const w=image.naturalWidth,h=image.naturalHeight;
@@ -949,7 +970,7 @@ function loadOriginalCanvas(file){
       resolve(canvas);
     }catch(err){reject(err);}
   };
-  image.onerror=()=>{URL.revokeObjectURL(u);reject(new Error('Safari 无法读取该图片格式'));};
+  image.onerror=()=>{URL.revokeObjectURL(u);reject(new Error('Safari 无法解码这张 '+mime+' 图片。若来自聊天软件，请保存原始文件（不要截图或转发压缩）后重试。'));};
   image.src=u;
  });
 }
@@ -979,37 +1000,45 @@ function gilbertIndex(width,height){
  if(width>=height)gen(0,0,width,0,0,height);else gen(0,0,0,height,width,0);
  if(index!==n)throw new Error('像素路径生成失败');return indices;
 }
-function tomatoDecrypt(canvas,times,key){
+// +1：iris10086/pic-scramble 的标准 decrypt; -1：标准 encrypt（反向候选）。
+// 不能通过像素是否“更乱”自动判定成功，需要用户查看实际画面。
+function tomatoTransform(canvas,times,key,direction){
  const width=canvas.width,height=canvas.height,n=width*height;
  if(n<2)throw new Error('图片尺寸太小');
  if(n>8000000)throw new Error('图片超过 800 万像素');
  const ctx=canvas.getContext('2d',{willReadFrequently:true});
  let current=ctx.getImageData(0,0,width,height);
  const path=gilbertIndex(width,height);
- // 小番茄：原像素曲线第 i 点从混淆图的第 (i+offset) 点取回。
  const offset=Math.round((Math.sqrt(5)-1)/2*n*key)%n;
  for(let layer=0;layer<times;layer++){
   const next=ctx.createImageData(width,height);
   const src=new Uint32Array(current.data.buffer,current.data.byteOffset,n);
   const dst=new Uint32Array(next.data.buffer,next.data.byteOffset,n);
-  for(let i=0;i<n;i++)dst[path[i]]=src[path[(i+offset)%n]];
+  if(direction===1){
+   for(let i=0;i<n;i++)dst[path[i]]=src[path[(i+offset)%n]]; // 标准解混淆
+  }else{
+   for(let i=0;i<n;i++)dst[path[(i+offset)%n]]=src[path[i]]; // 反向映射
+  }
   current=next;
  }
  ctx.putImageData(current,0,0);return canvas;
 }
+function tomatoDecrypt(canvas,times,key){return tomatoTransform(canvas,times,key,1);}
+function tomatoReverse(canvas,times,key){return tomatoTransform(canvas,times,key,-1);}
+function cloneCanvas(canvas){const out=document.createElement('canvas');out.width=canvas.width;out.height=canvas.height;out.getContext('2d').drawImage(canvas,0,0);return out;}
 function canvasToBlob(canvas){return new Promise((resolve,reject)=>canvas.toBlob(b=>b?resolve(b):reject(new Error('PNG 输出失败')),'image/png'));}
 function outputItem(file,blob,method,dim){
  const url=URL.createObjectURL(blob);resultUrls.push(url);
  const row=document.createElement('div');row.className='result';
  const head=document.createElement('div');head.className='result-head';
- const pic=document.createElement('img');pic.className='result-thumb';pic.src=url;pic.alt='还原结果预览';
+ const pic=document.createElement('img');pic.className='result-thumb';pic.src=url;pic.alt='候选处理预览';
  const info=document.createElement('div');info.className='result-info';
  const filename=document.createElement('div');filename.className='filename';filename.textContent=file.name;
- const status=document.createElement('div');status.className='status';status.textContent=method+' · '+dim+' · 结果请自行确认';
+ const status=document.createElement('div');status.className='status';status.textContent=method+' · '+dim+' · 请检查预览是否正确';
  info.append(filename,status);head.append(pic,info);row.append(head);
  const actions=document.createElement('div');actions.className='actions';
  const photo=document.createElement('button');photo.type='button';photo.className='photo';photo.textContent='存到相册';photo.onclick=()=>showPhoto(url);actions.append(photo);
- const outName=file.name.replace(/\.[^.]+$/,'')+'_还原.png';
+ const safeMethod=method.replace(/[^\w\u4e00-\u9fff]+/g,'_').slice(0,28);const outName=file.name.replace(/\.[^.]+$/,'')+'_'+safeMethod+'.png';
  if(typeof navigator.share==='function'&&typeof File==='function'){
   const share=document.createElement('button');share.type='button';share.className='share';share.textContent='系统分享';share.onclick=()=>{
    try{const f=new File([blob],outName,{type:'image/png'});
@@ -1028,20 +1057,36 @@ function errorItem(file,message){
  row.append(name,err);results.append(row);
 }
 async function processOne(file,mode,layers,key){
- const buf=await file.arrayBuffer();const apng=hasApng(buf);
- let canvas,desc;
- if(mode==='apng'||mode==='both'||(mode==='auto'&&apng)){
-   if(!apng)throw new Error('该图片不是 APNG 动图，请改用“小番茄解混淆”');
-   const extracted=extractApngLastFrame(buf);
-   canvas=extracted.canvas;desc='APNG 取第 '+extracted.frames+' 帧';
+ const buf=await file.arrayBuffer();
+ const mime=detectImageType(buf);
+ if(!mime)throw new Error('未识别到有效的图片文件头。请使用原始文件，不要只修改扩展名。');
+ const apng=mime==='image/png'&&hasApng(buf);
+ const takeFrame=mode==='apng'||mode==='both'||mode==='both_reverse'||(mode==='compare'&&apng);
+ if(takeFrame&&!apng)throw new Error('不是 APNG 动图，请选双向候选对比或普通图片的像素重排。');
+ let base,baseLabel;
+ if(takeFrame){
+   let extracted;try{extracted=extractApngLastFrame(buf);}catch(e){throw new Error('APNG 帧解析失败：'+(e&&e.message?e.message:String(e)));}
+   base=extracted.canvas;baseLabel='APNG 第 '+extracted.frames+' 帧';
  }else{
-   canvas=await loadOriginalCanvas(file);
-   desc='原图';
+   base=await loadOriginalCanvas(file,buf,mime);baseLabel='原始可见画面';
  }
- const useTomato=mode==='tomato'||mode==='both'||(mode==='auto'&&!apng);
- if(useTomato){canvas=tomatoDecrypt(canvas,layers,key);desc+=(desc==='原图'?'小番茄解混淆':' + 小番茄解混淆')+' ×'+layers;}
- const width=canvas.width,height=canvas.height;
- const blob=await canvasToBlob(canvas);outputItem(file,blob,desc,width+'×'+height);
+ const w=base.width,h=base.height,dim=w+'×'+h;
+ async function emit(canvas,label){
+  const blob=await canvasToBlob(canvas);
+  outputItem(file,blob,label,dim);
+ }
+ if(mode==='compare'){
+  // 以“未处理画面”作为对照，另生成两个互逆方向的结果，避免盲目断言已还原。
+  await emit(base,'① 未处理基准图（'+baseLabel+'）');
+  await pauseForPaint();
+  await emit(tomatoDecrypt(cloneCanvas(base),layers,key),'② 标准小番茄解混淆 ×'+layers);
+  await pauseForPaint();
+  await emit(tomatoReverse(cloneCanvas(base),layers,key),'③ 反向像素重排 ×'+layers);
+  return;
+ }
+ if(mode==='tomato'||mode==='both')return emit(tomatoDecrypt(base,layers,key),baseLabel+' + 标准解混淆 ×'+layers);
+ if(mode==='reverse'||mode==='both_reverse')return emit(tomatoReverse(base,layers,key),baseLabel+' + 反向重排 ×'+layers);
+ return emit(base,baseLabel+'（无像素重排）');
 }
 go.addEventListener('click',async()=>{
  const files=Array.from(input.files||[]);
@@ -1049,7 +1094,7 @@ go.addEventListener('click',async()=>{
  const key=Number(keyEl.value);if(!Number.isFinite(key)||key<=0||key>=1.618){alert('密钥应大于 0 且小于 1.618，普通图片保持 1 即可');return;}
  const layers=Number(layerEl.value),mode=modeEl.value;
  if(!Number.isInteger(layers)||layers<1||layers>5)return;
- go.disabled=true;go.textContent='正在处理…';
+ go.disabled=true;go.textContent='正在生成…';
  for(const url of resultUrls)URL.revokeObjectURL(url);resultUrls.length=0;
  results.replaceChildren();resultCard.hidden=false;
  try{
@@ -1058,8 +1103,8 @@ go.addEventListener('click',async()=>{
    await pauseForPaint();
    try{await processOne(files[i],mode,layers,key);}catch(e){errorItem(files[i],e&&e.message?e.message:String(e));}
   }
-  progress.textContent='处理结束（'+files.length+' 张），请查看预览确认结果。';
- }finally{go.disabled=false;go.textContent='开始还原';}
+  progress.textContent='生成结束（'+files.length+' 张）。请对比候选画面，不要把任何一个结果直接视为已还原。';
+ }finally{go.disabled=false;go.textContent='开始生成候选图';}
 });
 </script>
 </body>
